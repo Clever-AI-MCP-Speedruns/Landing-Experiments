@@ -3,17 +3,18 @@ import { DEALS } from '../data/deals.js'
 
 import { SANDBOX_KEY as KEY } from './storage.js'
 import { CRITERIA, normSettings } from './evaluate.js'
+import { CRITICS } from './agents/policies.js'
 const IDS = new Set(DEALS.map((d) => d.id))
 
 function seed() {
   const now = Date.now()
   const audit = [{ id: 'a0', ts: now - 60000, actor: 'system', type: 'session', params: { n: DEALS.length } }]
   DEALS.filter((d) => d.dnc).forEach((d, i) => audit.push({ id: `a-dnc-${i}`, ts: now - 55000, actor: 'system', type: 'blocked_dnc', dealId: d.id }))
-  return { status: {}, edits: {}, choices: {}, runs: {}, audit }
+  return { status: {}, edits: {}, choices: {}, runs: {}, reviews: {}, audit }
 }
 
 const STATUSES = new Set(['approved', 'rejected'])
-const TYPES = new Set(['session', 'blocked_dnc', 'approved', 'approved_patch', 'edited', 'edit_cleared', 'rejected', 'reopened', 'conflict', 'evaluated'])
+const TYPES = new Set(['session', 'blocked_dnc', 'approved', 'approved_patch', 'edited', 'edit_cleared', 'rejected', 'reopened', 'conflict', 'evaluated', 'reviewed'])
 const MAX_AUDIT = 200
 const MAX_RUNS = 2
 const isObj = (o) => o && typeof o === 'object' && !Array.isArray(o)
@@ -22,6 +23,15 @@ const isScore = (n) => typeof n === 'number' && n >= 0 && n <= 10
 // A stored run: the settings it used, per-criterion scores, overall score and the judge's verdict.
 const validRun = (r) => isObj(r) && typeof r.id === 'string' && typeof r.ts === 'number' && isScore(r.overall) && isObj(r.scores) && CRITERIA.every((k) => isScore(r.scores[k]))
 const cleanRun = (r) => ({ id: r.id, ts: r.ts, label: r.label === 'B' ? 'B' : 'A', settings: normSettings(r.settings), overall: r.overall, scores: Object.fromEntries(CRITERIA.map((k) => [k, r.scores[k]])), verdict: isObj(r.verdict) ? r.verdict : null })
+// A stored multi-round review. Everything the timeline and the verdict card render is checked, so
+// old or hand-edited localStorage can't crash the page; a malformed verdict is dropped, not the rounds.
+const isArr = Array.isArray
+const validCritique = (c) => isObj(c) && isScore(c.score) && (c.issues == null || isArr(c.issues)) && (c.strengths == null || isArr(c.strengths))
+const validRound = (x) => isObj(x) && Number.isInteger(x.n) && isScore(x.overall) && isObj(x.scores) && isObj(x.critiques) &&
+  CRITICS.every((c) => isScore(x.scores[c]) && validCritique(x.critiques[c])) && (x.text == null || typeof x.text === 'string')
+const validVerdict = (v) => isObj(v) && isScore(v.integrity) && isArr(v.bottlenecks) && isArr(v.options) && v.options.every((o) => isObj(o) && typeof o.id === 'string' && isArr(o.pros) && isArr(o.cons) && isArr(o.metrics)) && (v.checks == null || isArr(v.checks))
+const validReview = (r) => isObj(r) && r.v === 1 && typeof r.id === 'string' && isArr(r.rounds) && r.rounds.length > 0 && r.rounds.length <= 8 && r.rounds.every(validRound)
+const cleanReview = (r) => ({ ...r, log: isArr(r.log) ? r.log : [], strategist: validVerdict(r.strategist) ? r.strategist : null })
 const OPTIONS = Object.fromEntries(DEALS.map((d) => [d.id, Object.fromEntries(d.patch.filter((p) => p.conflict).map((p) => [p.id, p.conflict.length]))]))
 
 // Load saved state, dropping anything that refers to deals that no longer exist.
@@ -35,6 +45,7 @@ function load() {
         choices: Object.fromEntries(Object.entries(pick(s.choices, isObj)).map(([id, c]) => [id, Object.fromEntries(Object.entries(c).filter(([f, i]) => Number.isInteger(i) && i >= 0 && i < (OPTIONS[id][f] ?? 0)))])),
         // runs were added later; older saved state simply has none.
         runs: Object.fromEntries(Object.entries(pick(s.runs, Array.isArray)).map(([id, list]) => [id, list.filter(validRun).slice(-MAX_RUNS).map(cleanRun)])),
+        reviews: Object.fromEntries(Object.entries(pick(s.reviews, validReview)).filter(([id, r]) => r.dealId === id).map(([id, r]) => [id, cleanReview(r)])),
         audit: s.audit
           .filter((e, i, all) => isObj(e) && typeof e.id === 'string' && all.findIndex((x) => x?.id === e.id) === i && typeof e.ts === 'number' && TYPES.has(e.type) && (e.actor === 'you' || e.actor === 'system') && (!e.dealId || IDS.has(e.dealId)) && (e.params == null || isObj(e.params)))
           .slice(0, MAX_AUDIT),
@@ -78,6 +89,10 @@ function reducer(s, a) {
       // Keep the last two runs so they compare as A (older) and B (newer).
       const kept = [...prev, run].slice(-MAX_RUNS).map((r, i, all) => ({ ...r, label: all.length === 2 && i === 1 ? 'B' : 'A' }))
       return { ...s, runs: { ...s.runs, [a.id]: kept }, audit: [entry('evaluated', a.id, { score: a.overall.toFixed(1), label: kept[kept.length - 1].label }), ...s.audit].slice(0, MAX_AUDIT) }
+    }
+    case 'review': {
+      const last = a.session.rounds[a.session.rounds.length - 1]
+      return { ...s, reviews: { ...s.reviews, [a.id]: a.session }, audit: [entry('reviewed', a.id, { rounds: a.session.rounds.length, score: last.overall.toFixed(1), engine: a.session.engine }), ...s.audit].slice(0, MAX_AUDIT) }
     }
     case 'reset':
       return seed()

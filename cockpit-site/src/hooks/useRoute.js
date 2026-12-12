@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 
 export const ROUTES = ['overview', 'sandbox', 'setup']
+// Reachable by URL, not listed in the navigation.
+const HIDDEN = ['admin']
 
 function parse(prev) {
   const h = window.location.hash
@@ -8,7 +10,7 @@ function parse(prev) {
   if (!h || h === '#' || h === '#/') return { page: 'overview', anchor: null, n: (prev?.n ?? 0) + 1 }
   if (!h.startsWith('#/')) return prev ?? { page: 'overview', anchor: null, n: 0 }
   const [page, anchor] = h.replace(/^#\/?/, '').split('/')
-  if (!ROUTES.includes(page)) return { page: 'overview', anchor: null, n: (prev?.n ?? 0) + 1, fix: true }
+  if (!ROUTES.includes(page) && !HIDDEN.includes(page)) return { page: 'overview', anchor: null, n: (prev?.n ?? 0) + 1, fix: true }
   return { page, anchor: anchor || null, n: (prev?.n ?? 0) + 1 }
 }
 

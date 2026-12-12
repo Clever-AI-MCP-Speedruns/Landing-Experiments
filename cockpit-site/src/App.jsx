@@ -8,7 +8,8 @@ import ErrorBoundary from './components/ErrorBoundary.jsx'
 
 const Sandbox = lazy(() => import('./pages/Sandbox.jsx'))
 const Setup = lazy(() => import('./pages/Setup.jsx'))
-const PAGES = { overview: Overview, sandbox: Sandbox, setup: Setup }
+const Admin = lazy(() => import('./pages/Admin.jsx'))
+const PAGES = { overview: Overview, sandbox: Sandbox, setup: Setup, admin: Admin }
 
 export default function App() {
   const { page, anchor, n } = useRoute()

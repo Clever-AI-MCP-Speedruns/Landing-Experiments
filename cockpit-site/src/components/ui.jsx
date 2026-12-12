@@ -9,7 +9,7 @@ const VARIANTS = {
 }
 const SIZES = {
   md: 'min-h-11 px-5 text-[15px]',
-  sm: 'min-h-11 sm:min-h-10 px-3.5 text-sm',
+  sm: 'min-h-11 px-3.5 text-sm',
 }
 
 export function Btn({ as: Tag = 'button', variant = 'primary', size = 'md', className = '', ...rest }) {

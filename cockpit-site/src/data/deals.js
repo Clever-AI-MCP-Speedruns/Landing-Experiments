@@ -25,8 +25,8 @@ export const DEALS = [
     draft: {
       subject: { en: 'Security packet for the Chicago pilot', ru: 'Пакет безопасности для пилота в Чикаго' },
       body: {
-        en: 'Hi Priya,\n\nAs agreed, the security review packet is attached ahead of {due}, so the Chicago team can start in January [1]. I’ve copied Dev Shah from IT, as you asked [2].\n\nDoes 15 minutes on Thursday work to confirm the pilot scope?\n\nBest,\nJordan',
-        ru: 'Здравствуйте, Прия!\n\nКак договаривались, прикладываю пакет для проверки безопасности до {due}, чтобы команда в Чикаго могла стартовать в январе [1]. Дев Шах из IT в копии, как вы просили [2].\n\nУдобно ли 15 минут в четверг, чтобы согласовать рамки пилота?\n\nС уважением,\nДжордан',
+        en: 'Hi Priya,\n\nAs agreed, the security review packet is attached ahead of {due}, so the Chicago team can start in January [1]. Dev Shah from IT is welcome on the thread, as you asked [2]: forward this to him and I’ll keep him copied from here.\n\nDoes 15 minutes on Thursday work to confirm the pilot scope?\n\nBest,\nJordan',
+        ru: 'Здравствуйте, Прия!\n\nКак договаривались, прикладываю пакет для проверки безопасности до {due}, чтобы команда в Чикаго могла стартовать в январе [1]. Дев Шах из IT может присоединиться, как вы просили [2]: перешлите ему это письмо, и дальше я буду держать его в копии.\n\nУдобно ли 15 минут в четверг, чтобы согласовать рамки пилота?\n\nС уважением,\nДжордан',
       },
       cites: ['n4', 'n5'],
     },

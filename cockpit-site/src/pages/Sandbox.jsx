@@ -16,12 +16,14 @@ import Tabs from '../sandbox/Tabs.jsx'
 import RunSetup from '../sandbox/RunSetup.jsx'
 import TraceInspector from '../sandbox/TraceInspector.jsx'
 import EvalPanel, { ScorePill } from '../sandbox/EvalPanel.jsx'
+import RoundsPanel from '../sandbox/RoundsPanel.jsx'
 
-const BATCHED = 1
-const NAIVE = DEALS.length * NAIVE_CALLS_PER_DEAL
-
-function ApiBar() {
+// One cached query for the whole review against 4 reads per deal; every approved patch adds
+// the same re-read and write on both sides (the landing's 41-vs-240 math uses the same model).
+function ApiBar({ approved = 0 }) {
   const { t } = useLang()
+  const BATCHED = 1 + 2 * approved
+  const NAIVE = DEALS.length * NAIVE_CALLS_PER_DEAL + 2 * approved
   const pct = Math.max(4, Math.round((BATCHED / NAIVE) * 100))
   return (
     <section aria-labelledby="api-h" className="grid gap-2.5 rounded-xl border border-line bg-white p-4">
@@ -69,6 +71,7 @@ export default function Sandbox() {
   const [moved, setMoved] = useState(0)
   const [tab, setTab] = useState('result')
   const [streamKey, setStreamKey] = useState(0)
+  const [evalView, setEvalView] = useState('rounds')
   const heading = useRef(null)
   const workspace = useRef(null)
   // After a decision moves to the next deal, put focus on its heading so a second Enter can't approve it blind.
@@ -81,7 +84,9 @@ export default function Sandbox() {
   const [pending, setPending] = useState(applied)
   const st = dealStatus(deal, state.status)
   const decided = st === 'approved' || st === 'rejected'
-  const choices = { ...Object.fromEntries(deal.patch.filter((p) => p.preferred != null).map((p) => [p.id, p.preferred])), ...state.choices[deal.id] }
+  // Conflicting sources are never resolved for the rep: the newer one is only highlighted in the
+  // patch table, and the field is written once the rep picks a source.
+  const choices = { ...state.choices[deal.id] }
   const explicit = deal.patch.filter((p) => p.conflict).every((p) => state.choices[deal.id]?.[p.id] != null)
   const fields = writableFields(deal, choices)
   const done = DEALS.filter((d) => state.status[d.id]).length
@@ -89,16 +94,20 @@ export default function Sandbox() {
 
   // Output of the current run, its trace and the judge's evaluation, all derived from state.
   const run = (() => {
-    const ctx = (settings) => {
+    // keepEdit=false evaluates the generated draft even when the rep has a manual edit.
+    const ctx = (settings, keepEdit = true) => {
       const composed = composeDraft(deal, lang, L, settings, t('ev.longExtra'))
-      const text = edited ?? composed
+      const own = keepEdit && edited != null
+      const text = own ? edited : composed
       const trace = buildTrace(deal, { settings, text, status: state.status[deal.id], fields, L, lang })
-      return { composed, text, trace, result: evaluate(deal, { text, settings, choices, explicit, edited: edited != null, lang, L, trace }) }
+      return { composed, text, trace, result: evaluate(deal, { text, settings, choices, explicit, edited: own, lang, L, trace }) }
     }
     return { ...ctx(applied), ctx }
   })()
 
+  const [reviewing, setReviewing] = useState(false)
   const select = (id) => {
+    if (reviewing && id !== activeId && !window.confirm(t('rounds.leaveConfirm'))) return
     setActiveId(id); setActiveLine(null); setEditing(false)
     const r = state.runs[id] || []
     setPending(r[r.length - 1]?.settings || DEFAULT_SETTINGS)
@@ -113,6 +122,27 @@ export default function Sandbox() {
     workspace.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
   }
   const right = tab === 'setup' ? 'result' : tab
+
+  // Multi-round review: where it starts, and how a round's draft goes back into the result.
+  const RAW = { cite: false, ask: false, length: 'long' }
+  const prepareReview = (start) => {
+    const ctx = { deal, lang, L, choices, explicit, extra: t('ev.longExtra') }
+    if (start === 'raw') return { ctx, settings: RAW, text: deal.draft ? composeDraft(deal, lang, L, RAW, ctx.extra) : null, edited: false }
+    return { ctx, settings: applied, text: deal.draft ? run.text : null, edited: edited != null }
+  }
+  const applyReviewDraft = (round, engine) => {
+    if (decided || !deal.draft) return false
+    if (engine === 'rules' && !round.edited) {
+      // Rule-based revisions are settings changes: apply them as a run and drop any manual edit.
+      const { result } = run.ctx(round.settings, false)
+      if (edited != null) act('edit', { id: deal.id, text: null })
+      setPending(round.settings)
+      act('run', { id: deal.id, settings: round.settings, overall: result.overall, scores: result.scores, verdict: result.verdict })
+    } else {
+      act('edit', { id: deal.id, text: round.text })
+    }
+    return true
+  }
 
   const scoreBadge = <span className="hidden sm:inline"><ScorePill score={run.result.overall} /></span>
   const mobileTabs = [
@@ -210,7 +240,7 @@ export default function Sandbox() {
                       <div role="group" aria-label={t('sandbox.decisionFor', { company: deal.company })} className="sticky bottom-2 z-20 grid min-h-[132px] content-start gap-2 rounded-xl border border-line bg-white p-3 shadow-[0_10px_30px_-12px_rgba(11,13,18,.35)] lg:bottom-4">
                         <p className="flex items-center justify-between gap-2 text-[13px] text-mute">
                           <span aria-hidden="true">{t('sandbox.decisionFor', { company: deal.company })}</span>
-                          <button type="button" onClick={() => setTab('eval')} className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-1.5 hover:bg-mist sm:min-h-8">
+                          <button type="button" onClick={() => setTab('eval')} className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-1.5 hover:bg-mist">
                             {t('sandbox.tabEval')} <ScorePill score={run.result.overall} />
                           </button>
                         </p>
@@ -234,7 +264,7 @@ export default function Sandbox() {
 
                 <Panel id="logs" tab={tab} right={right} className="grid gap-5 p-4">
                   <TraceInspector steps={run.trace} streamKey={streamKey} onSee={setTab} />
-                  <ApiBar />
+                  <ApiBar approved={Object.values(state.status).filter((s) => s === 'approved').length} />
                   {done === DEALS.length && (
                     <p className="flex flex-wrap items-center gap-3 text-[15px] font-medium">
                       {t('sandbox.allDone')}
@@ -244,8 +274,35 @@ export default function Sandbox() {
                   <AuditLog audit={state.audit} onReset={() => { act('reset'); select(DEALS[0].id); setTab('result') }} />
                 </Panel>
 
-                <Panel id="eval" tab={tab} right={right} className="p-4">
-                  <EvalPanel result={run.result} runs={runs} decided={decided} onApplyFix={startRun} />
+                <Panel id="eval" tab={tab} right={right} className="grid gap-4 p-4">
+                  <div role="group" aria-label={t('sandbox.tabEval')} className="flex gap-1 rounded-xl bg-line/60 p-1 sm:w-fit">
+                    {[['rounds', t('rounds.viewRounds'), state.reviews[deal.id] ? <ScorePill key="s" score={state.reviews[deal.id].rounds.at(-1).overall} /> : null], ['quick', t('rounds.viewQuick'), <ScorePill key="s" score={run.result.overall} />]].map(([id, label, badge]) => (
+                      <button key={id} type="button" aria-pressed={evalView === id} onClick={() => setEvalView(id)}
+                        className={`inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-[14px] font-medium transition-colors sm:flex-none ${evalView === id ? 'bg-white text-ink shadow-[0_1px_2px_rgba(11,13,18,.12),0_0_0_1px_var(--color-line)]' : 'text-mute hover:bg-white/60 hover:text-ink'}`}>
+                        {label}{badge && <span className="hidden sm:inline">{badge}</span>}
+                      </button>
+                    ))}
+                  </div>
+                  {/* Both stay mounted, so switching views never aborts a running review. */}
+                  <div hidden={evalView !== 'rounds'}>
+                    <RoundsPanel
+                      key={deal.id}
+                      deal={deal}
+                      session={state.reviews[deal.id] || null}
+                      prepare={prepareReview}
+                      onSave={(id, session) => act('review', { id, session })}
+                      onUse={applyReviewDraft}
+                      onResolve={() => setTab('result')}
+                      onViewResult={() => setTab('result')}
+                      onBusy={setReviewing}
+                      locked={decided}
+                      hasEdit={edited != null}
+                    />
+                  </div>
+                  <div hidden={evalView !== 'quick'}>
+                    <p className="mb-3 text-[13px] text-mute">{t('rounds.quickNote')}</p>
+                    <EvalPanel result={run.result} runs={runs} decided={decided} onApplyFix={startRun} />
+                  </div>
                 </Panel>
               </div>
             </div>

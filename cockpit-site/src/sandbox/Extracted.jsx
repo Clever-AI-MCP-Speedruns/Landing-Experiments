@@ -14,7 +14,7 @@ function Item({ label, line, deal, extra, onLine }) {
       <blockquote className="mt-2 border-l-2 border-mark pl-3 text-[16px] leading-relaxed">
         “{fill(L(line.text), deal, lang)}”
       </blockquote>
-      <button type="button" onClick={() => onLine(line.id)} className="mt-1.5 inline-flex min-h-11 items-center rounded-md pl-3 text-[13px] text-mute underline decoration-line underline-offset-4 hover:text-ink sm:min-h-9">
+      <button type="button" onClick={() => onLine(line.id)} className="mt-1.5 inline-flex min-h-11 items-center rounded-md pl-3 text-[13px] text-mute underline decoration-line underline-offset-4 hover:text-ink">
         {line.who} · {stamp(line)} · {t('sandbox.jump')}
       </button>
     </li>

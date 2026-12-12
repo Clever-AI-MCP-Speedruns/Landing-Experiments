@@ -21,7 +21,7 @@ export function LangSwitch() {
           type="button"
           aria-pressed={lang === l}
           onClick={() => setLang(l)}
-          className={`min-h-10 min-w-11 rounded-md px-2 text-[13px] font-semibold transition-colors ${lang === l ? 'bg-ink text-white' : 'text-mute hover:text-ink'}`}
+          className={`min-h-11 min-w-11 rounded-md px-2 text-[13px] font-semibold transition-colors ${lang === l ? 'bg-ink text-white' : 'text-mute hover:text-ink'}`}
         >
           {l.toUpperCase()}
         </button>
@@ -54,7 +54,7 @@ export default function Header({ page, onSkip }) {
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <LangSwitch />
-          <Btn as="a" href={href('setup', 'access')} size="sm"><span className="sm:hidden">{t('nav.ctaShort')}</span><span className="hidden sm:inline">{t('nav.cta')}</span></Btn>
+          <Btn as="a" href={href('overview', 'pilot')} size="sm"><span className="sm:hidden">{t('nav.ctaShort')}</span><span className="hidden sm:inline">{t('nav.cta')}</span></Btn>
         </div>
       </Container>
       {/* Mobile tabs */}

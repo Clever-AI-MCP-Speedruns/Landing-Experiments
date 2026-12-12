@@ -7,7 +7,7 @@ function SourceBtn({ deal, id, onLine }) {
   const stamp = useStamp()
   const ln = lineById(deal, id)
   return (
-    <button type="button" onClick={() => onLine(id)} className="inline-flex min-h-11 items-center rounded-md bg-mark-soft px-2 font-mono text-[13px] text-ink hover:bg-mark sm:min-h-8">
+    <button type="button" onClick={() => onLine(id)} className="inline-flex min-h-11 items-center rounded-md bg-mark-soft px-2 font-mono text-[13px] text-ink hover:bg-mark">
       {ln.who.split(' ')[0]} · {stamp(ln)}
     </button>
   )
