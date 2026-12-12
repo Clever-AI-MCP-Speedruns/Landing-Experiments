@@ -56,8 +56,8 @@ export const DEALS = [
     draft: {
       subject: { en: 'Revised pricing with the 3-year option, for your CFO review', ru: 'Обновлённые цены с вариантом на 3 года для финдиректора' },
       body: {
-        en: 'Hi Jonas,\n\nAs you asked, the revised pricing with the 3-year option is attached, in time for your CFO review on {due} [1].\n\nIf it helps, I can join the review for ten minutes to answer questions directly.\n\nBest,\nMaya',
-        ru: 'Здравствуйте, Йонас!\n\nКак вы просили, обновлённые цены с вариантом на 3 года во вложении, к вашей встрече с финдиректором {due} [1].\n\nЕсли нужно, могу подключиться к встрече на десять минут и ответить на вопросы напрямую.\n\nС уважением,\nМайя',
+        en: 'Hi Jonas,\n\nAs you asked, the revised pricing with the 3-year option is attached, in time for your CFO review on {due} [1].\n\nWould it help if I joined the review for ten minutes to answer questions directly?\n\nBest,\nMaya',
+        ru: 'Здравствуйте, Йонас!\n\nКак вы просили, обновлённые цены с вариантом на 3 года во вложении, к вашей встрече с финдиректором {due} [1].\n\nПомогло бы, если я подключусь к встрече на десять минут и отвечу на вопросы напрямую?\n\nС уважением,\nМайя',
       },
       cites: ['h3'],
     },
