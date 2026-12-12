@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гипотеза 2: лендинги</title>
+<meta name="claude:search" content="Internal hub for a landing page test of a pre-send hygiene and DNC gate: three landing variants mapped to X, Reddit and LinkedIn, the tracked funnel events, scale-iterate-kill rules, a UTM link builder, outreach message templates and a local event log. Russian-language planning page with a dark header and simple step bars.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/core.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1013);--panel:light-dark(#f4f5f7,#171a1e);--line:light-dark(#e2e5ea,#2a2f36);--ink:light-dark(#0d0f12,#eef0f2);--mute:light-dark(#5a616d,#a2a9b3);--acc:light-dark(#2f5bff,#7f9bff);--acc-ink:light-dark(#fff,#0e1013);--ok:#0b8a5f;--warn:#b86e00;--bad:#d42b1e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.top{background:#0b0c0e;color:#f3f4f1}
+.top h1{font-size:clamp(36px,5vw,60px);font-weight:800;max-width:16em}
+.top .sub{color:#a0a5ad;font-size:18px;margin-top:16px;max-width:46em}
+.top .sub b{color:#c8ff2e;font-weight:600}
+.vars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.var{border-radius:20px;padding:22px;display:grid;gap:12px;align-content:start;border:1px solid #262a30}
+.var h2{font-size:26px;color:inherit}
+.var dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:14px}
+.var dt{color:#8d929a}.var dd{margin:0}
+.var .btn{justify-self:start;margin-top:6px}
+.v-a{background:#141619}.v-a h2{color:#c8ff2e}.v-a .btn{background:#c8ff2e;color:#0b0c0e;border-color:#c8ff2e}
+.v-b{background:#1c1512;border-color:#33261f}.v-b h2{color:#ff7a45}.v-b .btn{background:#ff5a1f;color:#120d0b;border-color:#ff5a1f}
+.v-c{background:#f5f6f8;color:#0d0f12;border-color:#f5f6f8}.v-c dt{color:#5a616d}.v-c h2{color:#2f5bff}.v-c .btn{background:#2f5bff;color:#fff;border-color:#2f5bff}
+@media(max-width:900px){.vars{grid-template-columns:minmax(0,1fr)}}
+.toc{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);overflow-x:auto}
+.toc a{flex:none;text-decoration:none;color:var(--mute);font-size:14px;padding:8px 12px;border-radius:999px}
+.toc a:hover{background:var(--panel);color:var(--ink)}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:3}}
+h2.h{font-size:clamp(28px,3.4vw,40px);font-weight:800;max-width:20em}
+.lede{color:var(--mute);font-size:17px;margin-top:12px;max-width:46em}
+.funnel{display:grid;gap:8px;margin-top:28px}
+.fs{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,190px);gap:14px;align-items:center}
+.fs .bar{height:40px;border-radius:10px;background:var(--acc);display:flex;align-items:center;padding-inline:12px;color:var(--acc-ink);font-weight:600;font-size:14px;white-space:nowrap}
+.fs b{font-size:15px}
+.fs code{font-size:13px;color:var(--mute)}
+@media(max-width:700px){.fs{grid-template-columns:minmax(0,1fr)}.fs code{order:3}}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.rules div{border-radius:18px;padding:20px;border:1px solid var(--line)}
+.rules h3{font-size:22px;margin-bottom:10px}
+.rules ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.r-s{background:color-mix(in srgb,var(--ok) 12%,var(--bg))}.r-s h3{color:var(--ok)}
+.r-i{background:color-mix(in srgb,var(--warn) 12%,var(--bg))}.r-i h3{color:var(--warn)}
+.r-k{background:color-mix(in srgb,var(--bad) 10%,var(--bg))}.r-k h3{color:var(--bad)}
+@media(max-width:900px){.rules{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:14px;color:var(--mute);margin-top:14px;max-width:60em}
+.utm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+.utm .out{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+.utm .out code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:900px){.utm{grid-template-columns:minmax(0,1fr)}}
+.tpl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.tpl div{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:10px;align-content:start}
+.tpl h3{font-size:19px}
+.tpl small{color:var(--mute);font-size:13px}
+.tpl p{white-space:pre-wrap;font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tpl .btn{justify-self:start}
+@media(max-width:1000px){.tpl{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:20px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;text-align:right}th.n{text-align:right}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;font:13px/1.6 "JetBrains Mono",monospace;margin:14px 0 0}
+.setup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
+.setup ol{padding-left:20px;display:grid;gap:8px;margin:12px 0 0}
+@media(max-width:900px){.setup{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--mute);font-size:14px}
+</style>
+</head>
+<body data-variant="hub">
+<header class="band top">
+  <div class="wrap">
+    <h1>Гипотеза 2: Pre-Send Gate. Три лендинга, одна метрика.</h1>
+    <p class="sub">Пока нет API, проверяем спрос на <b>pre-send гигиену, DNC/STOP и stale-title гейт</b> тремя углами под три канала. На каждом лендинге работает настоящий сканер CSV в браузере, поэтому мы меряем не просто клики, а прогон списка и рабочую почту компании 100+.</p>
+    <div class="vars">
+      <div class="var v-a">
+        <h2>A · Gate</h2>
+        <dl><dt>Канал</dt><dd>X: GTM-инженеры, MCP-билдеры</dd><dt>Угол</dt><dd>Правило в промпте это совет, гейт это гарантия</dd><dt>Картинка</dt><dd>Живой сканер батча + диалог в Claude</dd><dt>CTA</dt><dd>Get beta access</dd></dl>
+        <a class="btn sm" href="gate.html">Открыть вариант A</a>
+      </div>
+      <div class="var v-b">
+        <h2>B · Domain burn</h2>
+        <dl><dt>Канал</dt><dd>Reddit DM, агентства, SDR/ops</dd><dt>Угол</dt><dd>9% баунсов сжигают домен</dd><dt>Картинка</dt><dd>Калькулятор потерь + сканер</dd><dt>CTA</dt><dd>Free list scan (консьерж)</dd></dl>
+        <a class="btn sm" href="burn.html">Открыть вариант B</a>
+      </div>
+      <div class="var v-c">
+        <h2>C · No-PR rules</h2>
+        <dl><dt>Канал</dt><dd>LinkedIn: Head of RevOps, compliance</dd><dt>Угол</dt><dd>Правила у Sales Ops, а не в бэклоге</dd><dt>Картинка</dt><dd>Редактор правил + аудит-лог</dd><dt>CTA</dt><dd>Request a pilot → Андрей</dd></dl>
+        <a class="btn sm" href="rules.html">Открыть вариант C</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc scroll" aria-label="Разделы"><a href="#funnel">Воронка</a><a href="#rules">Правила решения</a><a href="#utm">UTM-ссылки</a><a href="#tpl">Шаблоны инъекций</a><a href="#log">Лог событий</a><a href="#setup">Запуск</a></nav>
+
+<section class="band" id="funnel">
+  <div class="wrap">
+    <h2 class="h">Что считаем на каждом варианте</h2>
+    <p class="lede">Все события пишутся с вариантом, UTM и анонимным session id. Главный сигнал не форма, а <b>demo_run</b>: человек прогнал список через гейт. Это ближайший к MVP поступок, который можно получить с лендинга.</p>
+    <div class="funnel">
+      <div class="fs"><b>Визит из канала</b><div class="bar" style="width:100%">100%</div><code>page_view</code></div>
+      <div class="fs"><b>Вовлечён 30 сек</b><div class="bar" style="width:60%">ориентир 60%</div><code>engaged · scroll</code></div>
+      <div class="fs"><b>Прогнал батч</b><div class="bar" style="width:25%">цель 25%</div><code>demo_run · rule_change · calc_change</code></div>
+      <div class="fs"><b>Начал форму</b><div class="bar" style="width:12%">12%</div><code>form_start</code></div>
+      <div class="fs"><b>Рабочая почта</b><div class="bar" style="width:7%">цель 6%+</div><code>signup · form_reject</code></div>
+      <div class="fs"><b>Компания 100+</b><div class="bar" style="width:4%">50% от signup</div><code>signup.qualified</code></div>
+      <div class="fs"><b>Созвон с Андреем</b><div class="bar" style="width:2%">≥1 на вариант</div><code>cta_click: book_call</code></div>
+    </div>
+    <p class="note">Проценты здесь это предлагаемые ориентиры от визитов, не измеренные данные. План ставит отклик на ручных батчах 15–25%, поэтому визиты считаем только из инъекций, без своих и тестовых сессий.</p>
+  </div>
+</section>
+
+<section class="band" id="rules" style="background:var(--panel)">
+  <div class="wrap">
+    <h2 class="h">Решение по каждому варианту после 100 целевых визитов</h2>
+    <div class="rules">
+      <div class="r-s"><h3>Масштабировать</h3><ul><li>demo_run от 25% визитов</li><li>signup от 6% визитов</li><li>половина signup из компаний 100+</li><li>хотя бы 1 созвон с Андреем</li></ul></div>
+      <div class="r-i"><h3>Менять угол</h3><ul><li>demo_run от 25%, но signup ниже 6%: боль есть, оффер не тот</li><li>много form_reject: пишут с личной почты, канал не enterprise</li><li>signup есть, но почти всё 1–99: сменить канал</li></ul></div>
+      <div class="r-k"><h3>Закрыть</h3><ul><li>demo_run ниже 10% после 150 визитов</li><li>ноль signup из 100+ после двух волн инъекций</li><li>победитель другого варианта забирает трафик</li></ul></div>
+    </div>
+    <p class="note">Лендинг доказывает только спрос. Гейт гипотезы из ресёрча остаётся прежним: MVP #2 блокирует реальные DNC/bounce/stale-title риски на тестовых батчах и входит в еженедельный пре-кампейн процесс минимум у 3 enterprise/агентских операторов за 14 дней. Лиды с лендинга становятся первыми тестерами MVP, когда подключат API.</p>
+  </div>
+</section>
+
+<section class="band" id="utm">
+  <div class="wrap">
+    <h2 class="h">Ссылка под каждую инъекцию</h2>
+    <p class="lede">Одна ссылка на одну ветку или одного человека. utm_content это id треда или хендл, тогда в аналитике видно, какой именно заход сработал.</p>
+    <div class="utm">
+      <form class="f" id="utm-f" novalidate>
+        <label for="u-base">Адрес деплоя<input id="u-base" type="url" placeholder="https://presend.cleverai.land" spellcheck="false"></label>
+        <div class="f-row">
+          <label for="u-var">Вариант<select id="u-var"><option value="gate.html">A · Gate</option><option value="burn.html">B · Domain burn</option><option value="rules.html">C · No-PR rules</option></select></label>
+          <label for="u-src">Канал<select id="u-src"><option value="x">X</option><option value="reddit">Reddit</option><option value="linkedin">LinkedIn</option><option value="slack">Slack / сообщество</option><option value="email">Email</option></select></label>
+        </div>
+        <div class="f-row">
+          <label for="u-med">Тип захода<select id="u-med"><option value="reply">Ответ в треде</option><option value="dm">Личное сообщение</option><option value="comment">Комментарий</option><option value="post">Свой пост</option></select></label>
+          <label for="u-con">Тред или хендл<input id="u-con" type="text" placeholder="ycanerden-99reply" spellcheck="false"></label>
+        </div>
+        <label for="u-cmp">Кампания<input id="u-cmp" type="text" value="h2-presend-w1" spellcheck="false"></label>
+      </form>
+      <div class="out">
+        <b>Ссылка</b>
+        <code id="u-out"></code>
+        <button type="button" class="btn acc sm" id="u-copy">Скопировать</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tpl" style="background:var(--panel)">
+  <div class="wrap">
+    <h2 class="h">Шаблоны первого сообщения</h2>
+    <p class="lede">Формула из плана: конкретная боль из их контекста + что уже собрано + предложение бесплатно прогнать их пример. Шаблон это скелет: первую строку каждый раз переписываем под человека. Отправляем вручную, с ссылкой из конструктора.</p>
+    <div class="tpl" id="tpls"></div>
+  </div>
+</section>
+
+<section class="band" id="log">
+  <div class="wrap">
+    <h2 class="h">Лог событий в этом браузере</h2>
+    <p class="lede">Для проверки трекинга перед запуском: пройди каждый лендинг сам и убедись, что события появились. Реальные данные будут в PostHog или на вашем эндпоинте.</p>
+    <div class="scroll"><table id="ev"><thead><tr><th>Событие</th><th class="n">A · Gate</th><th class="n">B · Burn</th><th class="n">C · Rules</th></tr></thead><tbody></tbody></table></div>
+    <div class="row"><button type="button" class="btn sm" id="ev-refresh">Обновить</button><button type="button" class="btn sm" id="ev-clear">Очистить лог</button><span class="note" id="ev-leads" style="margin:0"></span></div>
+  </div>
+</section>
+
+<section class="band" id="setup" style="background:var(--panel)">
+  <div class="wrap">
+    <h2 class="h">Запуск сегодня</h2>
+    <div class="setup">
+      <div>
+        <h3>1. Конфиг</h3>
+        <p class="lede">Всё в одном файле <code>shared/config.js</code>. Без него страницы работают, но лиды сохраняются только в браузере.</p>
+        <pre>window.CG_CONFIG = {
+  leadEndpoint: 'https://hook.make.com/…',  // лиды JSON-ом
+  posthogKey:   'phc_…',                    // воронки
+  calendarUrl:  'https://cal.com/…',        // слот с Андреем
+  debug: false
+};</pre>
+      </div>
+      <div>
+        <h3>2. Деплой и проверка</h3>
+        <ol>
+          <li>Залить папку <code>landing-h2</code> на Vercel или Netlify (drag-and-drop, статический хостинг).</li>
+          <li>В превью Claude внешние запросы заблокированы, поэтому лиды и PostHog работают только на задеплоенной версии.</li>
+          <li>В PostHog собрать воронку page_view → demo_run → signup с разбивкой по variant и utm_source.</li>
+          <li>Пройти каждый вариант самому, посмотреть лог выше, потом очистить его.</li>
+          <li>Первая волна: по 10–15 заходов на вариант из таблиц раздела 5 ресёрча, каждый со своей ссылкой.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Clever AI · гипотеза 2 · система лендингов. Цифры в лендингах берутся из ресёрча от 10 декабря 2026 и помечены как отчёты практиков.</footer>
+
+<script src="shared/config.js"></script>
+<script src="shared/core.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const base=()=>($('u-base').value.trim()||'https://presend.cleverai.land').replace(/\/+$/,'');
+const slug=s=>s.trim().toLowerCase().replace(/^@/,'').replace(/[^a-z0-9_-]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+function build(){
+  const p=new URLSearchParams({utm_source:$('u-src').value,utm_medium:$('u-med').value,utm_campaign:slug($('u-cmp').value)||'h2-presend'});
+  const c=slug($('u-con').value);if(c)p.set('utm_content',c);
+  $('u-out').textContent=base()+'/'+$('u-var').value+'?'+p.toString();
+}
+$('utm-f').addEventListener('input',build);$('utm-f').addEventListener('change',build);build();
+async function copy(btn,text,label){try{await navigator.clipboard.writeText(text);btn.textContent='Скопировано'}catch(e){btn.textContent='Браузер запретил копирование'}setTimeout(()=>btn.textContent=label,1600)}
+$('u-copy').addEventListener('click',e=>copy(e.currentTarget,$('u-out').textContent,'Скопировать'));
+
+const T=[
+ {h:'X · ответ в GTM-треде',s:'Вариант A. В треды про MCP, STOP-листы и стек Claude + Apollo/Clay.',t:`The STOP list is the part I'd never trust to a prompt either. We moved DNC/opt-out checks into the MCP server itself, so a suppressed contact can't be queued no matter what the agent is told, and every batch comes back clear / held / blocked with a reason.
+
+Here's the scanner running on a sample batch, and it'll take your CSV without uploading it: LINK
+
+Happy to run one of your real batches through it with you if that's useful.`},
+ {h:'Reddit · личное сообщение',s:'Вариант B. Только тем, кто сам писал про bounce rate или stale titles. Никаких ссылок в постах.',t:`Saw your comment about hitting ~9% bounces and stale titles on the last ZoomInfo campaign. Same pattern kept burning domains for teams we talked to, so we built a pre-send check: DNC/opt-out match, invalid and duplicate addresses, titles not verified in 90+ days.
+
+There's a version that runs in the browser on your own CSV, nothing uploaded: LINK
+
+If you want, I'll run your next list through the full version with you for free, I just want honest feedback on what it misses.`},
+ {h:'LinkedIn · комментарий, потом DM',s:'Вариант C. Сначала содержательный комментарий под постом про governance, DM только после ответа.',t:`Agree that human sign-off has to be built in, not bolted on. The other half for us was who owns the rules: in code-first GTM stacks every DNC or ICP change waits for a PR.
+
+We're piloting a gate where RevOps edits the send rules in a sheet and every rep's Claude enforces them, with a log of each block and approval. Try changing a rule here: LINK
+
+Would a 20-minute walkthrough on one of your real batches be useful?`}
+];
+$('tpls').innerHTML=T.map((x,i)=>`<div><h3>${x.h}</h3><small>${x.s}</small><p id="tp${i}"></p><button type="button" class="btn sm" data-i="${i}">Скопировать</button></div>`).join('');
+T.forEach((x,i)=>$('tp'+i).textContent=x.t);
+$('tpls').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)copy(b,T[b.dataset.i].t,'Скопировать')});
+
+const EV=['page_view','engaged','scroll','section_view','cta_click','demo_run','demo_filter','demo_dnc_edit','demo_copy','calc_change','rule_change','form_start','form_reject','signup'];
+const VS=['a-gate','b-burn','c-rules'];
+function drawLog(){
+  const log=CG.S.get('cg_log',[]),cnt={};
+  log.forEach(e=>{const k=e.ev+'|'+e.variant;cnt[k]=(cnt[k]||0)+1});
+  document.querySelector('#ev tbody').innerHTML=EV.map(ev=>`<tr><td>${ev}</td>${VS.map(v=>`<td class="n">${cnt[ev+'|'+v]||0}</td>`).join('')}</tr>`).join('');
+  const leads=CG.S.get('cg_leads',[]);
+  $('ev-leads').textContent=leads.length?('Лидов в этом браузере: '+leads.length+', из них 100+: '+leads.filter(l=>l.qualified).length):'Лидов в этом браузере пока нет.';
+}
+$('ev-refresh').addEventListener('click',drawLog);
+$('ev-clear').addEventListener('click',()=>{CG.S.set('cg_log',[]);CG.S.set('cg_leads',[]);drawLog()});
+drawLog();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-Send Gate</title>
+<meta name="claude:search" content="Landing page for an MCP pre-send gate that checks outbound email, SMS and call batches against DNC and STOP lists, opt-outs, bad addresses and stale job titles before they launch. Dark page with lime accents, a live in-browser batch scanner, a Claude conversation mock-up and a beta signup form.">
+<meta name="description" content="An MCP server for Claude that blocks DNC, opted-out, invalid and stale-title contacts before your sequencer sends a single message.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/core.css">
+<style>
+:root{color-scheme:dark;--bg:#0b0c0e;--panel:#141619;--line:#262a30;--ink:#f3f4f1;--mute:#a0a5ad;--acc:#c8ff2e;--acc-ink:#0b0c0e;--ok:#c8ff2e;--warn:#ffb020;--bad:#ff5546}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:700 17px "Inter Tight",sans-serif;text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--acc);display:grid;place-items:center}
+.logo i::after{content:"";width:10px;height:10px;border:2.5px solid var(--bg);border-radius:3px}
+.logo span{color:var(--mute);font-weight:500}
+nav .links{display:flex;gap:18px;margin-left:auto;font-size:15px;color:var(--mute)}
+nav .links a{text-decoration:none}nav .links a:hover{color:var(--ink)}
+@media(max-width:820px){nav .links{display:none}nav .btn{margin-left:auto}}
+
+.hero{position:relative;overflow:hidden;padding-top:clamp(32px,5vw,72px)}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(closest-side,rgba(200,255,46,.16),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,4.4vw,64px);font-weight:800}
+.hero .sub{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin-top:20px;max-width:34em}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:14px;color:var(--mute)}
+.hero .meta b{color:var(--ink);font-weight:600}
+.hero .sc{--sc-h:360px;box-shadow:0 40px 120px -40px rgba(200,255,46,.25)}
+@media(max-width:980px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card h3{font-size:22px;margin-bottom:10px}
+.card p{color:var(--mute)}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:clamp(32px,4.2vw,52px);font-weight:800;max-width:18em}
+.lede{color:var(--mute);font-size:18px;margin-top:14px;max-width:40em}
+
+.claude{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.claude{grid-template-columns:minmax(0,1fr)}}
+.chat{background:#f4f1ea;color:#1d1b17;border-radius:22px;padding:22px;display:grid;gap:14px;font-size:15px}
+.chat .u{justify-self:end;background:#e5dfd3;border-radius:16px;padding:10px 14px;max-width:85%}
+.chat .tool{font:13px "JetBrains Mono",monospace;background:#fff;border:1px solid #e2ddd2;border-radius:12px;padding:10px 12px;color:#5b564c}
+.chat .tool b{color:#1d1b17}
+.chat .a{display:grid;gap:10px}
+.chat .tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chat .tally div{background:#fff;border:1px solid #e2ddd2;border-radius:12px;padding:10px}
+.chat .tally b{display:block;font:700 24px "Inter Tight",sans-serif}
+.chat .tally span{font-size:12px;color:#6d675c}
+.chat .approve{display:flex;gap:8px;flex-wrap:wrap}
+.chat .approve span{border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;background:#1d1b17;color:#f4f1ea}
+.chat .approve span+span{background:none;color:#1d1b17;border:1px solid #cfc8ba}
+.chat small{font-size:13px;color:#6d675c}
+
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:36px}
+.flow div{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--panel)}
+.flow b{display:block;font:700 18px "Inter Tight",sans-serif;margin-bottom:6px}
+.flow p{font-size:14px;color:var(--mute)}
+.flow .on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.flow .on p{color:#2b3310}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
+
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:32px}
+.checks li{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.checks li::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--acc);margin-top:6px}
+.checks li.later::before{background:none;border:2px solid var(--mute)}
+.checks b{display:block}.checks span{color:var(--mute);font-size:15px}
+.checks ul{padding:0;margin:0}
+@media(max-width:760px){.checks{grid-template-columns:minmax(0,1fr)}}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.stats div{border-top:2px solid var(--acc);padding-top:16px}
+.stats b{display:block;font:800 clamp(40px,5vw,64px)/1 "Inter Tight",sans-serif}
+.stats p{color:var(--mute);margin-top:8px}
+.src{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:760px){.stats{grid-template-columns:minmax(0,1fr)}}
+
+.join{background:var(--acc);color:var(--acc-ink)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.join h2{color:var(--acc-ink)}
+.join .lede{color:#2b3310}
+.join ul{margin:22px 0 0;padding-left:20px;color:#2b3310;display:grid;gap:8px}
+.join .f{background:var(--bg);color:var(--ink);border-radius:22px;padding:clamp(20px,3vw,32px)}
+@media(max-width:900px){.join .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
+.faq p{color:var(--mute);margin-top:10px}
+@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+</head>
+<body data-variant="a-gate">
+<nav>
+  <a class="logo" href="#top"><i></i>Clever AI <span>Pre-Send Gate</span></a>
+  <div class="links"><a href="#how">How it works</a><a href="#checks">Checks</a><a href="#faq">Security</a></div>
+  <a class="btn acc sm" href="#join" data-cta="nav_beta">Get beta access</a>
+</nav>
+
+<header class="band hero" id="top" data-sec="hero">
+  <div class="wrap">
+    <div>
+      <h1>Nothing leaves your outbox until it clears the gate.</h1>
+      <p class="sub">An MCP server for Claude that checks every email, SMS and call batch against your DNC and STOP lists, opt-outs, broken addresses and stale titles, before your sequencer sends a single message.</p>
+      <div class="ctas">
+        <a class="btn acc" href="#join" data-cta="hero_beta">Get beta access</a>
+        <a class="btn" href="#scan-note" data-cta="hero_try">Try it on your CSV</a>
+      </div>
+      <div class="meta"><span><b>Claude Desktop</b> &amp; <b>Claude Code</b></span><span>Starts on CSV exports</span><span>No CRM write access needed</span></div>
+    </div>
+    <div>
+      <div data-scanner></div>
+      <p class="src" id="scan-note">This scanner is live. Load the sample or drop your own export from Apollo, ZoomInfo, Clay or your CRM: it reads the file in your browser and uploads nothing.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band" data-sec="why">
+  <div class="wrap">
+    <h2>A rule in a prompt is a suggestion. A gate is a guarantee.</h2>
+    <div class="three">
+      <div class="card"><h3>Enforced in the server</h3><p>DNC, STOP and opt-out checks live in the MCP layer itself, not in prompt instructions. A suppressed contact cannot be queued, whatever the agent was asked.</p></div>
+      <div class="card"><h3>Preview, then approve</h3><p>Every batch comes back as clear, held and blocked, with the reason for each contact. Nothing sends silently, and each approval is logged with who, when and why.</p></div>
+      <div class="card"><h3>Stale titles caught</h3><p>Contacts whose title hasn't been verified in 90 days are held. For a departed champion, it drafts a warm re-intro at their new company instead.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how" data-sec="claude">
+  <div class="wrap claude">
+    <div>
+      <h2>One message to Claude before every launch.</h2>
+      <p class="lede">Ask in plain words. The gate reads the batch, applies your lists and rules, and hands back a decision you approve. Your sequencer only ever receives the clear list.</p>
+    </div>
+    <div class="chat" aria-label="Example conversation in Claude">
+      <div class="u">Check tomorrow's Outreach batch before it goes out.</div>
+      <div class="tool"><b>presend_check</b> · batch_q1_enterprise.csv · 2,140 contacts · 7 checks</div>
+      <div class="a">
+        <p>Done. 57 contacts can't be sent and 121 need a look before launch.</p>
+        <div class="tally"><div><b>1,962</b><span>clear to send</span></div><div><b>121</b><span>held: 88 stale titles, 33 role inboxes</span></div><div><b>57</b><span>blocked: 31 DNC, 14 opted out, 12 invalid</span></div></div>
+        <p>4 held contacts left their company in the last quarter. I drafted re-intros to them at their new employers.</p>
+        <div class="approve"><span>Approve 1,962</span><span>Review 121</span></div>
+      </div>
+      <small>Illustration with example numbers.</small>
+    </div>
+  </div>
+  <div class="wrap flow">
+    <div><b>Batch in</b><p>CSV export or list from your sequencer</p></div>
+    <div><b>Your lists</b><p>Internal DNC, STOP replies, opt-outs</p></div>
+    <div><b>Your rules</b><p>A sheet RevOps edits, no pull request</p></div>
+    <div><b>Preview</b><p>Clear, held, blocked, each with a reason</p></div>
+    <div class="on"><b>Approve</b><p>Only the clear list reaches the sequencer</p></div>
+  </div>
+</section>
+
+<section class="band" id="checks" data-sec="checks">
+  <div class="wrap">
+    <h2>What the gate checks</h2>
+    <div class="checks">
+      <ul>
+        <li><span><b>Internal DNC and STOP lists</b><span>Matched by email, phone number or whole domain.</span></span></li>
+        <li><span><b>Opt-outs on any address</b><span>A contact who unsubscribed from one email is blocked on all of them.</span></span></li>
+        <li><span><b>Invalid and disposable addresses</b><span>Broken syntax and throwaway domains never reach your sender.</span></span></li>
+        <li><span><b>Duplicates</b><span>The same person twice in one batch is the fastest way to a spam complaint.</span></span></li>
+      </ul>
+      <ul>
+        <li><span><b>Role inboxes and personal addresses</b><span>info@, sales@ and gmail.com are held for a human decision.</span></span></li>
+        <li><span><b>Malformed phone numbers</b><span>Before a dialer or SMS tool burns a credit on them.</span></span></li>
+        <li><span><b>Titles unverified for 90+ days</b><span>The window is yours to set.</span></span></li>
+        <li class="later"><span><b>In the beta build: live mailbox and job-change lookups</b><span>Not in this page's scanner, which only reads the file you give it.</span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" data-sec="stats">
+  <div class="wrap">
+    <h2>A bad batch costs more than the batch.</h2>
+    <div class="stats">
+      <div><b>~9%</b><p>bounce rate operators report on lists sourced from big data providers, against a common 2% safety line for sending domains.</p></div>
+      <div><b>8–10 h</b><p>a week that ops teams describe spending to keep enrichment waterfalls and suppression lists clean.</p></div>
+      <div><b>0</b><p>bounces from a stale title. The email lands, reaches the wrong person, and quietly drags your reply rate down.</p></div>
+    </div>
+    <p class="src">Figures as reported by practitioners in public X and Reddit threads on outbound data quality, December 2026.</p>
+  </div>
+</section>
+
+<section class="band join" id="join" data-sec="form">
+  <div class="wrap">
+    <div>
+      <h2>Run your next batch through the gate with us.</h2>
+      <p class="lede">We're onboarding a small group of outbound and Sales Ops teams. Free during the beta in exchange for honest feedback.</p>
+      <ul>
+        <li>Setup in under 5 minutes, on a synthetic dataset first</li>
+        <li>Your first real batch, checked together on a call</li>
+        <li>Your DNC lists and rules, enforced from day one</li>
+      </ul>
+    </div>
+    <form class="f" data-cg-form novalidate>
+      <label for="f-email">Work email<input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+      <div class="f-row">
+        <label for="f-size">Company size<select id="f-size" name="size" required><option value="">Choose</option><option value="1-99">1–99</option><option value="100-499">100–499</option><option value="500-1999">500–1,999</option><option value="2000+">2,000+</option></select></label>
+        <label for="f-volume">Contacts sent per week<select id="f-volume" name="volume"><option value="">Choose</option><option>Under 1,000</option><option>1,000–5,000</option><option>5,000–20,000</option><option>20,000+</option></select></label>
+      </div>
+      <label for="f-role">Your role<select id="f-role" name="role"><option value="">Choose</option><option>GTM engineer</option><option>SDR / AE</option><option>Sales Ops / RevOps</option><option>Agency</option><option>Marketing</option><option>Other</option></select></label>
+      <p class="f-err" role="alert"></p>
+      <button class="btn acc" type="submit" data-cta="form_submit">Get beta access</button>
+      <p class="f-fine">We'll only use your email to contact you about this beta.</p>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="faq" data-sec="faq">
+  <div class="wrap">
+    <h2>Questions teams ask first</h2>
+    <div class="faq">
+      <details><summary>Does my contact data leave my machine?</summary><p>The scanner on this page doesn't upload anything: it reads your file inside the browser tab. In the beta, the gate starts on CSV exports so you can try it before giving any CRM access.</p></details>
+      <details><summary>Will it write to Salesforce or HubSpot?</summary><p>Not by default. The gate reads and decides; nothing is sent or written without your approval, and every approval is logged.</p></details>
+      <details><summary>Which tools does it work with?</summary><p>Claude Desktop and Claude Code as the interface, and exports from Apollo, ZoomInfo, Clay, Outreach, Salesloft, HubSpot or Salesforce as input.</p></details>
+      <details><summary>Is this legal advice for TCPA or GDPR?</summary><p>No. It enforces the lists and rules your team already has, consistently, on every batch, and keeps the record of what was blocked and why.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer><span>Clever AI · Pre-Send Gate (beta)</span><a href="#join" data-cta="footer_beta">Get beta access</a></footer>
+
+<script src="shared/config.js"></script>
+<script src="shared/core.js"></script>
+</body>
+</html>

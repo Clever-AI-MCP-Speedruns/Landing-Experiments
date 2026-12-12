@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain burn check</title>
+<meta name="claude:search" content="Landing page about protecting a sending domain from bounces, DNC violations and stale contacts before outbound campaigns. Dark warm page with an ember-orange bounce-cost calculator, a live in-browser CSV list scanner and a free list scan signup form.">
+<meta name="description" content="See what your bounce rate is costing your sending domain, then scan your next list for DNC, opted-out, invalid and stale contacts before it goes out.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/core.css">
+<style>
+:root{color-scheme:dark;--bg:#120d0b;--panel:#1c1512;--line:#33261f;--ink:#fbf3ee;--mute:#b5a59b;--acc:#ff5a1f;--acc-ink:#120d0b;--ok:#7be0a0;--warn:#ffc04a;--bad:#ff5a1f}
+nav{display:flex;align-items:center;gap:16px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.logo{font:700 17px "Inter Tight",sans-serif;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo i{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb37a,var(--acc) 60%,#a02a00)}
+.logo span{color:var(--mute);font-weight:500}
+nav .btn{margin-left:auto}
+
+.hero{background:radial-gradient(120% 80% at 80% 0%,#3a1608 0%,var(--bg) 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,70px);font-weight:800}
+.hero .sub{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin-top:20px;max-width:32em}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media(max-width:980px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px);display:grid;gap:22px;box-shadow:0 40px 120px -50px rgba(255,90,31,.45)}
+.calc h2{font-size:20px;font-weight:700}
+.gauge{position:relative;height:56px;border-radius:14px;background:#2a1d17;overflow:hidden}
+.gauge .fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ff8a3d,var(--acc));transition:width .3s}
+.gauge .line{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.gauge .lbl{position:absolute;top:50%;transform:translateY(-50%);font-weight:700;font-size:15px;padding-inline:12px;color:var(--ink);white-space:nowrap}
+.gauge-k{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.verdict{font:700 clamp(22px,2.6vw,30px)/1.15 "Inter Tight",sans-serif}
+.verdict.ok{color:var(--ok)}
+.ctrls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.ctrls label{display:grid;gap:8px;font-size:14px;color:var(--mute)}
+.ctrls label b{color:var(--ink);font:700 18px "Inter Tight",sans-serif}
+.ctrls input[type=range]{width:100%;accent-color:var(--acc);min-height:28px}
+.outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.outs div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.outs b{display:block;font:800 clamp(24px,3vw,34px)/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.outs span{font-size:13px;color:var(--mute)}
+.calc small{font-size:13px;color:var(--mute)}
+@media(max-width:560px){.ctrls,.outs{grid-template-columns:minmax(0,1fr)}}
+
+h2.big{font-size:clamp(32px,4.2vw,52px);font-weight:800;max-width:16em}
+.lede{color:var(--mute);font-size:18px;margin-top:14px;max-width:40em}
+.scan .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
+.scan .sc{--sc-h:440px}
+.scan ol{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.scan ol li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.scan ol i{width:40px;height:40px;border-radius:12px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font:800 18px "Inter Tight",sans-serif;font-style:normal}
+.scan ol b{display:block}.scan ol span{color:var(--mute);font-size:15px}
+@media(max-width:980px){.scan .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.pain{background:var(--acc);color:var(--acc-ink)}
+.pain .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.pain h3{font-size:26px;margin-bottom:10px}
+.pain p{color:#3d1606}
+@media(max-width:860px){.pain .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.join .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.join .f{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px)}
+.join ul{margin:22px 0 0;padding-left:20px;color:var(--mute);display:grid;gap:8px}
+@media(max-width:900px){.join .wrap{grid-template-columns:minmax(0,1fr)}}
+.src{font-size:13px;color:var(--mute);margin-top:16px}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+</head>
+<body data-variant="b-burn">
+<nav>
+  <a class="logo" href="#top"><i></i>Clever AI <span>List check</span></a>
+  <a class="btn acc sm" href="#join" data-cta="nav_scan">Free list scan</a>
+</nav>
+
+<header class="band hero" id="top" data-sec="hero">
+  <div class="wrap">
+    <div>
+      <h1>A 9% bounce rate is a sending domain on fire.</h1>
+      <p class="sub">Most lists don't fail loudly. They bounce a little, hit an opted-out contact, reach someone who left in spring, and your domain quietly stops landing in inboxes. Check the list before the sequence starts.</p>
+      <div class="ctas">
+        <a class="btn acc" href="#scan" data-cta="hero_scan">Scan a list now</a>
+        <a class="btn" href="#join" data-cta="hero_free">Get a free scan with us</a>
+      </div>
+      <p class="src">The 9% figure is what operators report on lists from large data providers in public threads, December 2026.</p>
+    </div>
+    <div class="calc" data-sec="calc">
+      <h2>What your next week of sending looks like</h2>
+      <div>
+        <div class="gauge" aria-hidden="true"><div class="fill" id="g-fill"></div><div class="line" id="g-line"></div><span class="lbl" id="g-lbl"></span></div>
+        <div class="gauge-k"><span>0%</span><span id="g-mark">2% safety line</span><span>20%</span></div>
+      </div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+      <div class="ctrls">
+        <label for="c-vol">Contacts per week <b id="c-vol-v"></b><input id="c-vol" type="range" min="500" max="20000" step="500" value="5000"></label>
+        <label for="c-bounce">Bounce rate <b id="c-bounce-v"></b><input id="c-bounce" type="range" min="0.5" max="20" step="0.5" value="9"></label>
+        <label for="c-stale">Contacts with a stale title <b id="c-stale-v"></b><input id="c-stale" type="range" min="0" max="40" step="1" value="15"></label>
+        <label for="c-hours">Hours a week cleaning lists <b id="c-hours-v"></b><input id="c-hours" type="range" min="0" max="20" step="1" value="8"></label>
+      </div>
+      <div class="outs">
+        <div><b id="o-bounce"></b><span>hard bounces a week</span></div>
+        <div><b id="o-wrong"></b><span>emails to someone no longer in the seat</span></div>
+        <div><b id="o-hours"></b><span>hours a year of manual cleanup</span></div>
+      </div>
+      <small>Your inputs, simple multiplication. The 2% line is a common deliverability rule of thumb, not a provider limit.</small>
+    </div>
+  </div>
+</header>
+
+<section class="band pain" data-sec="pain">
+  <div class="wrap">
+    <div><h3>Bounces burn the domain</h3><p>Past a couple of percent, mailbox providers start treating the whole domain with suspicion, including mail from your AEs.</p></div>
+    <div><h3>Opt-outs become liability</h3><p>One contact who said STOP on SMS, emailed again from a second list, is the complaint that ends up with legal.</p></div>
+    <div><h3>Stale titles never bounce</h3><p>The email arrives, the champion left two quarters ago, and the reply rate drops without a single error to explain it.</p></div>
+  </div>
+</section>
+
+<section class="band scan" id="scan" data-sec="scanner">
+  <div class="wrap">
+    <div>
+      <h2 class="big">Find them before they bounce.</h2>
+      <p class="lede">Drop the export you were about to send. The check runs inside this page, so nothing is uploaded.</p>
+      <ol>
+        <li><i>1</i><span><b>Export the list</b><span>From Apollo, ZoomInfo, Clay or your CRM, as CSV.</span></span></li>
+        <li><i>2</i><span><b>Add your DNC list</b><span>Emails, phone numbers or whole domains you must never contact.</span></span></li>
+        <li><i>3</i><span><b>Send only the clear list</b><span>Copy it back into your sequencer. Held contacts wait for a human.</span></span></li>
+      </ol>
+    </div>
+    <div data-scanner></div>
+  </div>
+</section>
+
+<section class="band join" id="join" data-sec="form">
+  <div class="wrap">
+    <div>
+      <h2 class="big">Get your next list scanned with us, free.</h2>
+      <p class="lede">The full version runs inside Claude as an MCP server and adds live mailbox and job-change checks. We're setting it up with a small group of teams this month.</p>
+      <ul>
+        <li>We run your next list with you on a 20-minute call</li>
+        <li>You keep the clean list and the report of what was blocked</li>
+        <li>Free during the beta, for honest feedback</li>
+      </ul>
+    </div>
+    <form class="f" data-cg-form novalidate>
+      <label for="b-email">Work email<input id="b-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+      <div class="f-row">
+        <label for="b-size">Company size<select id="b-size" name="size" required><option value="">Choose</option><option value="1-99">1–99</option><option value="100-499">100–499</option><option value="500-1999">500–1,999</option><option value="2000+">2,000+</option></select></label>
+        <label for="b-source">Where your lists come from<select id="b-source" name="source"><option value="">Choose</option><option>Apollo</option><option>ZoomInfo</option><option>Clay</option><option>Cognism</option><option>Our CRM</option><option>Other</option></select></label>
+      </div>
+      <div class="f-row">
+        <label for="b-volume">Contacts sent per week<select id="b-volume" name="volume"><option value="">Choose</option><option>Under 1,000</option><option>1,000–5,000</option><option>5,000–20,000</option><option>20,000+</option></select></label>
+        <label for="b-role">Your role<select id="b-role" name="role"><option value="">Choose</option><option>SDR / AE</option><option>Sales Ops / RevOps</option><option>GTM engineer</option><option>Agency</option><option>Other</option></select></label>
+      </div>
+      <p class="f-err" role="alert"></p>
+      <button class="btn acc" type="submit" data-cta="form_submit">Book my free list scan</button>
+      <p class="f-fine">We'll only use your email to contact you about this scan.</p>
+    </form>
+  </div>
+</section>
+
+<footer><span>Clever AI · List check (beta)</span><a href="#join" data-cta="footer_scan">Free list scan</a></footer>
+
+<script src="shared/config.js"></script>
+<script src="shared/core.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const MAX=20,LINE=2;
+$('g-line').style.left=(LINE/MAX*100)+'%';
+let t;
+function calc(user){
+  const vol=+$('c-vol').value,b=+$('c-bounce').value,s=+$('c-stale').value,h=+$('c-hours').value;
+  $('c-vol-v').textContent=fmt(vol);$('c-bounce-v').textContent=b+'%';$('c-stale-v').textContent=s+'%';$('c-hours-v').textContent=h+' h';
+  const w=Math.min(b,MAX)/MAX*100;
+  $('g-fill').style.width=w+'%';
+  const lbl=$('g-lbl');lbl.textContent=b+'% bounce';
+  lbl.style.left=w>55?'auto':w+'%';lbl.style.right=w>55?(100-w)+'%':'auto';
+  $('o-bounce').textContent=fmt(vol*b/100);$('o-wrong').textContent=fmt(vol*s/100);$('o-hours').textContent=fmt(h*48);
+  const v=$('verdict');
+  if(b<=LINE){v.textContent='Under the 2% line. Keep it there by checking every batch.';v.className='verdict ok'}
+  else{v.textContent=(b/LINE).toFixed(1).replace('.0','')+'× the 2% line: '+fmt(vol*(b-LINE)/100)+' bounces a week more than a safe domain sends.';v.className='verdict'}
+  if(user){clearTimeout(t);t=setTimeout(()=>CG.track('calc_change',{volume:vol,bounce:b,stale:s,hours:h}),800)}
+}
+document.querySelectorAll('.ctrls input').forEach(i=>i.addEventListener('input',()=>calc(true)));
+calc(false);
+}
+</script>
+</body>
+</html>

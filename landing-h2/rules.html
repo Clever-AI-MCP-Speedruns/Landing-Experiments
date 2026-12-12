@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RevOps send rules</title>
+<meta name="claude:search" content="Landing page for RevOps and compliance leaders: an editable rule sheet that governs which outbound contacts an MCP pre-send gate blocks, holds or clears, with a live batch preview and an audit log. Clean white enterprise page with electric blue accents and a pilot request form.">
+<meta name="description" content="Sales Ops edits the send rules in a sheet. The MCP gate enforces them on every batch, with an audit log of every block and approval.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/core.css">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--panel:#f5f6f8;--line:#e2e5ea;--ink:#0d0f12;--mute:#5a616d;--acc:#2f5bff;--acc-ink:#fff;--ok:#0b8a5f;--warn:#b86e00;--bad:#d42b1e}
+nav{display:flex;align-items:center;gap:16px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.logo{font:700 17px "Inter Tight",sans-serif;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo i{width:24px;height:24px;border-radius:7px;background:var(--ink);position:relative}
+.logo i::after{content:"";position:absolute;inset:7px;border-radius:2px;background:var(--acc)}
+.logo span{color:var(--mute);font-weight:500}
+nav .btn{margin-left:auto}
+.hero h1{font-size:clamp(40px,5.4vw,68px);font-weight:800;max-width:15em}
+.hero .sub{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin-top:18px;max-width:42em}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:clamp(28px,4vw,48px);align-items:start}
+@media(max-width:1000px){.board{grid-template-columns:minmax(0,1fr)}}
+.sheet{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg)}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;background:var(--ink);color:#fff}
+.sheet-h b{font:700 16px "Inter Tight",sans-serif}
+.sheet-h span{font-size:13px;color:#b8c0cc}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.rule b{display:block;font-weight:600;font-size:15px}
+.rule small{display:block;color:var(--mute);font-size:13px}
+.rule .lock{font-size:13px;font-weight:600;color:var(--bad);display:flex;gap:6px;align-items:center;white-space:nowrap}
+.rule .lock::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--bad)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{min-height:36px;min-width:64px;padding:6px 10px;border:0;background:none;font:600 13px Inter,sans-serif;color:var(--mute);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true][data-v=block]{background:var(--bad);color:#fff}
+.seg button[aria-pressed=true][data-v=review]{background:var(--warn);color:#fff}
+.seg button[aria-pressed=true][data-v=off]{background:var(--ink);color:#fff}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ctl select{min-height:38px;font:600 14px Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--panel);color:var(--ink)}
+@media(max-width:560px){.rule{grid-template-columns:minmax(0,1fr)}.ctl{justify-content:flex-start}}
+.log{border-top:1px solid var(--line);padding:12px 16px 16px;background:var(--panel)}
+.log h3{font-size:15px;margin-bottom:8px}
+.log ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:180px;overflow:auto}
+.log li{font-size:13px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px}
+.log time{color:var(--mute);font-family:"JetBrains Mono",monospace}
+.log li.new{color:var(--acc);font-weight:600}
+.log small{display:block;color:var(--mute);font-size:12px;margin-top:8px}
+.right .sc{--sc-h:360px}
+.approval{margin-top:12px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--acc) 9%,transparent);color:var(--ink);font-size:15px}
+.approval b{color:var(--acc)}
+
+.who{background:var(--ink);color:#fff}
+.who h2{color:#fff}
+.who .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.who .grid div{border:1px solid #2a2f37;border-radius:20px;padding:24px}
+.who h3{font-size:22px;margin-bottom:10px}
+.who p{color:#b8c0cc}
+.who ul{margin:14px 0 0;padding-left:18px;color:#dfe4ea;display:grid;gap:6px;font-size:15px}
+@media(max-width:900px){.who .grid{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:clamp(32px,4.2vw,52px);font-weight:800;max-width:17em}
+.lede{color:var(--mute);font-size:18px;margin-top:14px;max-width:40em}
+
+.paths{display:grid;gap:22px;margin-top:32px}
+.path h3{font-size:18px;margin-bottom:10px}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.steps span{padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-weight:500}
+.path.new .steps span{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.path p{color:var(--mute);margin-top:10px;font-size:15px}
+
+.join{background:var(--panel)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.join .f{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px)}
+.join ul{margin:22px 0 0;padding-left:20px;color:var(--mute);display:grid;gap:8px}
+@media(max-width:900px){.join .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+</head>
+<body data-variant="c-rules">
+<nav>
+  <a class="logo" href="#top"><i></i>Clever AI <span>Send rules</span></a>
+  <a class="btn acc sm" href="#join" data-cta="nav_pilot">Request a pilot</a>
+</nav>
+
+<header class="band hero" id="top" data-sec="hero">
+  <div class="wrap">
+    <h1>Sales Ops owns the send rules. Not the engineering backlog.</h1>
+    <p class="sub">Your reps and GTM engineers run outbound through Claude. Every batch passes a gate that enforces your DNC lists and the rules RevOps keeps in one sheet. Change a rule and the next batch follows it, with a log of who changed what.</p>
+    <div class="ctas"><a class="btn acc" href="#join" data-cta="hero_pilot">Request a pilot</a><a class="btn" href="#sheet" data-cta="hero_try">Edit a rule below</a></div>
+
+    <div class="board" id="sheet">
+      <div class="sheet" data-sec="rules">
+        <div class="sheet-h"><b>Outbound send rules</b><span>Applies to every rep's Claude</span></div>
+        <div class="rule"><span><b>Internal DNC and STOP list</b><small>Matched by email, phone or domain</small></span><span class="lock">Always block, enforced in server</span></div>
+        <div class="rule"><span><b>Opted out on any address</b><small>Unsubscribe on one email blocks them all</small></span><span class="lock">Always block, enforced in server</span></div>
+        <div id="rules"></div>
+        <div class="log">
+          <h3>Change log</h3>
+          <ol id="log"></ol>
+          <small>The first entries are sample history.</small>
+        </div>
+      </div>
+      <div class="right">
+        <div id="scanner"></div>
+        <p class="approval" id="approval" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" data-sec="paths">
+  <div class="wrap">
+    <h2>A rule change shouldn't need a pull request.</h2>
+    <p class="lede">In code-first GTM stacks, every DNC or ICP tweak waits for an engineer. Here the gate reads the sheet on every batch.</p>
+    <div class="paths">
+      <div class="path"><h3>Today</h3><div class="steps"><span>RevOps files a ticket</span><span>Engineer picks it up</span><span>Opens a PR</span><span>Review</span><span>Deploy</span></div></div>
+      <div class="path new"><h3>With the gate</h3><div class="steps"><span>RevOps edits the sheet</span><span>Next batch follows it, logged</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band who" data-sec="roles">
+  <div class="wrap">
+    <h2>Built for the people who have to sign off.</h2>
+    <div class="grid">
+      <div><h3>Head of RevOps</h3><p>One place to set what can be sent, for every rep and every agent.</p><ul><li>Rules in a sheet, not in code</li><li>A reason on every held or blocked contact</li><li>Weekly view of what the gate stopped</li></ul></div>
+      <div><h3>Compliance</h3><p>DNC and opt-outs enforced in the server layer, never left to a prompt.</p><ul><li>Suppressed contacts can't be queued</li><li>Every block, approval and rule change logged</li><li>Opt-outs honored across all of a contact's addresses</li></ul></div>
+      <div><h3>IT and Security</h3><p>A governed MCP server, not a weekend script with CRM keys.</p><ul><li>Read-only by default; writes need approval</li><li>Batched, cached CRM reads, so no API credit spikes</li><li>Starts on CSV exports before any CRM access</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band join" id="join" data-sec="form">
+  <div class="wrap">
+    <div>
+      <h2>Scope a pilot for your team.</h2>
+      <p class="lede">A 20-minute call: we load your DNC list and current rules into the sheet and run one of your real batches through the gate together.</p>
+      <ul>
+        <li>For teams at companies with 100+ people</li>
+        <li>Synthetic data first, your data only when you're ready</li>
+        <li>Free during the pilot</li>
+      </ul>
+    </div>
+    <form class="f" data-cg-form novalidate>
+      <label for="r-email">Work email<input id="r-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+      <div class="f-row">
+        <label for="r-size">Company size<select id="r-size" name="size" required><option value="">Choose</option><option value="1-99">1–99</option><option value="100-499">100–499</option><option value="500-1999">500–1,999</option><option value="2000+">2,000+</option></select></label>
+        <label for="r-role">Your role<select id="r-role" name="role"><option value="">Choose</option><option>Head of RevOps / Sales Ops</option><option>Sales Ops / RevOps</option><option>Compliance / Legal</option><option>IT / Security</option><option>Sales leader</option><option>Other</option></select></label>
+      </div>
+      <div class="f-row">
+        <label for="r-crm">CRM<select id="r-crm" name="crm"><option value="">Choose</option><option>Salesforce</option><option>HubSpot</option><option>Dynamics 365</option><option>Other</option></select></label>
+        <label for="r-reps">Reps sending outbound<select id="r-reps" name="volume"><option value="">Choose</option><option>1–10</option><option>11–50</option><option>51–200</option><option>200+</option></select></label>
+      </div>
+      <p class="f-err" role="alert"></p>
+      <button class="btn acc" type="submit" data-cta="form_submit">Request a pilot call</button>
+      <p class="f-fine">We'll only use your email to arrange the pilot.</p>
+    </form>
+  </div>
+</section>
+
+<footer><span>Clever AI · Send rules (beta)</span><a href="#join" data-cta="footer_pilot">Request a pilot</a></footer>
+
+<script src="shared/config.js"></script>
+<script src="shared/core.js"></script>
+<script>
+{
+const RULES=[
+  {k:'dupes',name:'Duplicate contacts in a batch',hint:'Same person listed twice'},
+  {k:'role',name:'Role inboxes',hint:'info@, sales@, support@'},
+  {k:'free',name:'Personal addresses',hint:'gmail.com, outlook.com and similar'},
+  {k:'phone',name:'Malformed phone numbers',hint:'Before a dialer or SMS tool'},
+  {k:'stale',name:'Title not verified within',hint:'Possible job change',days:true}
+];
+const LBL={block:'Block',review:'Review',off:'Allow'};
+const rules={dupes:'block',role:'review',free:'review',phone:'review',stale:'review',staleDays:90};
+let approvalAt=500;
+const box=document.getElementById('rules');
+box.innerHTML=RULES.map(r=>`<div class="rule"><span><b>${r.name}</b><small>${r.hint}</small></span><span class="ctl">${r.days?`<select id="r-days" aria-label="Days since title was verified">${[30,60,90,180].map(d=>`<option value="${d}"${d===90?' selected':''}>${d} days</option>`).join('')}</select>`:''}<span class="seg" role="group" aria-label="${r.name}">${['block','review','off'].map(v=>`<button type="button" data-k="${r.k}" data-v="${v}" aria-pressed="${rules[r.k]===v}">${LBL[v]}</button>`).join('')}</span></span></div>`).join('')+
+  `<div class="rule"><span><b>Manager approval for batches over</b><small>Bigger batches need a second approver</small></span><span class="ctl"><select id="r-appr" aria-label="Approval threshold">${[100,250,500,1000].map(n=>`<option value="${n}"${n===500?' selected':''}>${n.toLocaleString('en-US')} contacts</option>`).join('')}</select></span></div>`;
+
+const logEl=document.getElementById('log');
+const sample=[['Mon','Sales Ops added 214 numbers to the DNC list'],['Tue','RevOps set role inboxes to Review'],['Wed','Compliance exported last week’s block report']];
+logEl.innerHTML=sample.map(s=>`<li><time>${s[0]}</time><span>${s[1]}</span></li>`).join('');
+function logIt(text){
+  const d=new Date(),li=document.createElement('li');li.className='new';
+  li.innerHTML=`<time>${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</time><span></span>`;
+  li.querySelector('span').textContent='You: '+text;
+  logEl.prepend(li);
+}
+const appr=document.getElementById('approval');
+const sc=CG.mountScanner(document.getElementById('scanner'),{rules:{...rules},onResult:r=>{
+  const tot=r.rows.length;
+  appr.innerHTML='';
+  const b=document.createElement('b');b.textContent=r.n.pass+' contacts clear';
+  appr.append(b,document.createTextNode(tot>approvalAt
+    ?' · this batch of '+tot.toLocaleString('en-US')+' is over '+approvalAt.toLocaleString('en-US')+', so a manager approves before it sends.'
+    :' · batch of '+tot.toLocaleString('en-US')+' is under the '+approvalAt.toLocaleString('en-US')+' approval threshold, so the rep can approve it.'));
+}});
+sc.run(false);
+box.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-k]');if(!b)return;
+  const k=b.dataset.k,v=b.dataset.v;if(rules[k]===v)return;
+  const was=rules[k];rules[k]=v;
+  box.querySelectorAll(`button[data-k="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const name=RULES.find(r=>r.k===k).name;
+  logIt(name+': '+LBL[was]+' → '+LBL[v]);
+  sc.setRules({...rules});
+  CG.track('rule_change',{rule:k,from:was,to:v});
+});
+box.addEventListener('change',e=>{
+  if(e.target.id==='r-days'){const was=rules.staleDays;rules.staleDays=+e.target.value;logIt('Title window: '+was+' → '+rules.staleDays+' days');sc.setRules({...rules});CG.track('rule_change',{rule:'staleDays',from:was,to:rules.staleDays})}
+  if(e.target.id==='r-appr'){const was=approvalAt;approvalAt=+e.target.value;logIt('Approval threshold: '+was+' → '+approvalAt);sc.run(false);CG.track('rule_change',{rule:'approval',from:was,to:approvalAt})}
+});
+}
+</script>
+</body>
+</html>
