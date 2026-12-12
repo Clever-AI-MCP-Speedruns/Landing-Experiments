@@ -22,7 +22,7 @@
   --color-warn-soft: #fdf0d9;
 }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 h1, h2, h3 { text-wrap: balance; letter-spacing: -0.025em; }
 p { text-wrap: pretty; }

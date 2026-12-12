@@ -57,8 +57,8 @@ function Hero() {
           <h1 className="mt-5 text-[36px] leading-[1.05] font-semibold sm:text-[46px] lg:text-[52px]">{t('hero.title')}</h1>
           <p className="mt-5 max-w-[60ch] text-[17px] leading-relaxed text-white/72 sm:text-[18px]">{t('hero.sub')}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Btn as="a" href={href('sandbox')} variant="mark">{t('common.trySandbox')} <Arrow /></Btn>
-            <Btn as="a" href={href('setup', 'access')} variant="ghostDark">{t('common.requestPilot')}</Btn>
+            <Btn as="a" href={href('sandbox')} variant="mark" className="w-full sm:w-auto">{t('common.trySandbox')} <Arrow /></Btn>
+            <Btn as="a" href={href('setup', 'access')} variant="ghostDark" className="w-full sm:w-auto">{t('common.requestPilot')}</Btn>
           </div>
           <ul className="mt-9 grid max-w-[56ch] gap-2.5 border-t border-white/12 pt-6 text-[15px] text-white/85">
             {t('hero.proof').map((p) => (
@@ -218,7 +218,7 @@ function How() {
           ))}
         </ol>
         <HowSample />
-        <div className="mt-8"><Btn as="a" href={href('sandbox')}>{t('common.trySandbox')} <Arrow /></Btn></div>
+        <div className="mt-8"><Btn as="a" href={href('sandbox')} className="w-full sm:w-auto">{t('common.trySandbox')} <Arrow /></Btn></div>
       </Container>
     </section>
   )
@@ -247,8 +247,8 @@ function NeverAndPilot() {
             {t('pilot.short').map((p) => <li key={p} className="flex items-start gap-2.5 text-[16px]"><Tick className="mt-[6px] text-white/70" />{p}</li>)}
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Btn as="a" href={href('setup', 'access')} variant="mark">{t('common.requestPilot')} <Arrow /></Btn>
-            <Btn as="a" href={href('setup')} variant="ghostDark">{t('common.seeSetup')}</Btn>
+            <Btn as="a" href={href('setup', 'access')} variant="mark" className="w-full sm:w-auto">{t('common.requestPilot')} <Arrow /></Btn>
+            <Btn as="a" href={href('setup')} variant="ghostDark" className="w-full sm:w-auto">{t('common.seeSetup')}</Btn>
           </div>
         </div>
       </Container>

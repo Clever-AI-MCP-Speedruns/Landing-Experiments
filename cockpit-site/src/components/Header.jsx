@@ -6,7 +6,7 @@ export function Logo() {
   return (
     <span className="flex items-center gap-2.5">
       <svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0b0d12" /><rect x="7" y="13" width="18" height="7" rx="1.5" fill="#ffd60a" /><rect x="7" y="8" width="12" height="2.5" rx="1.25" fill="#fff" /><rect x="7" y="22.5" width="15" height="2.5" rx="1.25" fill="#fff" /></svg>
-      <span className="text-[17px] font-semibold tracking-tight">Clever AI <span className="font-normal text-mute">MCP</span></span>
+      <span className="text-[17px] font-semibold tracking-tight max-[359px]:sr-only">Clever AI <span className="font-normal text-mute">MCP</span></span>
     </span>
   )
 }
@@ -35,8 +35,8 @@ export default function Header({ page, onSkip }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
       <button type="button" onClick={onSkip} className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-white">{t('nav.skip')}</button>
-      <Container className="flex h-16 items-center gap-4">
-        <a href={href('overview')} className="shrink-0" aria-label="Clever AI MCP"><Logo /></a>
+      <Container className="flex h-16 items-center gap-2 sm:gap-4">
+        <a href={href('overview')} className="inline-flex min-h-11 shrink-0 items-center" aria-label="Clever AI MCP"><Logo /></a>
         <nav aria-label={t('nav.menu')} className="ml-4 hidden md:block">
           <ul className="flex gap-1">
             {ROUTES.map((r) => (

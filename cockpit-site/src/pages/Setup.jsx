@@ -16,8 +16,8 @@ function CopyCode({ code, note }) {
     timer.current = setTimeout(() => setLabel(null), 1500)
   }
   return (
-    <div className="mt-3 grid gap-1.5">
-      <div className="flex items-center gap-2 rounded-lg border border-line bg-mist p-1.5 pl-3">
+    <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-1.5">
+      <div className="flex min-w-0 items-center gap-2 rounded-lg border border-line bg-mist p-1.5 pl-3">
         <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[13px]">{code}</code>
         <Btn variant="ghost" size="sm" onClick={copy} className="shrink-0">{label || t('setup.copy')}</Btn>
       </div>
@@ -36,10 +36,10 @@ function Steps() {
         <Lede>{t('setup.stepsNote')}</Lede>
         <ol className="mt-10 grid gap-0 border-l-2 border-ink pl-0">
           {t('setup.steps').map((s) => (
-            <li key={s.m} className="relative grid gap-1 pb-9 pl-8 last:pb-0 sm:grid-cols-[72px_minmax(0,1fr)] sm:gap-6">
+            <li key={s.m} className="relative grid grid-cols-[minmax(0,1fr)] gap-1 pb-9 pl-8 last:pb-0 sm:grid-cols-[72px_minmax(0,1fr)] sm:gap-6">
               <span aria-hidden="true" className="absolute -left-[8px] top-1.5 h-3 w-3 rounded-full border-2 border-ink bg-white" />
               <span className="tnum font-mono text-[14px] text-mute sm:pt-0.5">{s.m}</span>
-              <div className="max-w-[640px]">
+              <div className="min-w-0 max-w-[640px]">
                 <h3 className="text-[19px] font-semibold">{s.t}</h3>
                 <p className="mt-1 text-[16px] leading-relaxed text-mute">{s.d}</p>
                 {s.code && <CopyCode code={s.code} note={s.codeNote} />}

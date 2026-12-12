@@ -114,7 +114,7 @@ export default function AccessForm() {
       </div>
       <p id="form-err" aria-live="assertive" className="min-h-5 text-[14px] text-bad">{err ? t(err.key) : ''}</p>
       <div className="flex flex-wrap items-center gap-4">
-        <Btn type="submit" disabled={sending}>{sending ? t('form.sending') : t('form.submit')}</Btn>
+        <Btn type="submit" disabled={sending} className="w-full sm:w-auto">{sending ? t('form.sending') : t('form.submit')}</Btn>
         <p className="text-[13px] text-mute">{t('form.fine')}</p>
       </div>
     </form>
