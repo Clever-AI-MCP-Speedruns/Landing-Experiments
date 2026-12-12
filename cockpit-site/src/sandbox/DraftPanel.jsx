@@ -28,9 +28,9 @@ function CitedBody({ text, cites, onLine }) {
   })
 }
 
-export default function DraftPanel({ deal, edited, editing, setEditing, onSave, onLine, locked }) {
+export default function DraftPanel({ deal, composed, edited, editing, setEditing, onSave, onLine, locked }) {
   const { t, L, lang } = useLang()
-  const original = fill(L(deal.draft.body), deal, lang)
+  const original = composed ?? fill(L(deal.draft.body), deal, lang)
   const [value, setValue] = useState('')
 
   const startEdit = () => { setValue(edited ?? original); setEditing(true) }

@@ -3,23 +3,23 @@ import { dealStatus } from './helpers.js'
 
 const DOT = { pending: 'bg-warn', approved: 'bg-ok', rejected: 'bg-mute', blocked: 'bg-bad' }
 
-export default function DealList({ deals, status, activeId, onSelect }) {
+export default function DealList({ deals, status, activeId, onSelect, vertical = false }) {
   const { t, fmtMoney, L } = useLang()
   const label = { pending: t('sandbox.statusPending'), approved: t('sandbox.statusApproved'), rejected: t('sandbox.statusRejected'), blocked: t('sandbox.statusBlocked') }
   return (
-    <nav aria-label={t('sandbox.dealsLabel')} className="min-w-0 lg:col-span-2 xl:col-span-1">
+    <nav aria-label={t('sandbox.dealsLabel')} className={vertical ? 'min-w-0' : 'min-w-0 lg:col-span-2 xl:col-span-1'}>
       <h2 className="px-1 pb-2 text-[13px] font-medium text-mute">{t('sandbox.dealsLabel')} · {t('sandbox.showing')} · {t('sandbox.dealsCount', { n: deals.length })}</h2>
-      <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 max-xl:[mask-image:linear-gradient(90deg,#000_88%,transparent)] xl:mx-0 xl:flex-col xl:overflow-visible xl:px-0">
+      <ul className={vertical ? 'grid gap-1.5' : '-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 max-xl:[mask-image:linear-gradient(90deg,#000_88%,transparent)] xl:mx-0 xl:flex-col xl:overflow-visible xl:px-0'}>
         {deals.map((d) => {
           const st = dealStatus(d, status)
           const on = d.id === activeId
           return (
-            <li key={d.id} className="shrink-0 snap-start xl:shrink">
+            <li key={d.id} className={vertical ? '' : 'shrink-0 snap-start xl:shrink'}>
               <button
                 type="button"
                 onClick={() => onSelect(d.id)}
                 aria-current={on ? 'true' : undefined}
-                className={`grid w-[200px] gap-1 rounded-xl border p-3 text-left transition-colors xl:w-full ${on ? 'border-ink bg-white shadow-[inset_3px_0_0_#0b0d12]' : 'border-line bg-white hover:border-mute'}`}
+                className={`grid gap-1 rounded-xl border p-3 text-left transition-colors ${vertical ? 'w-full' : 'w-[200px] xl:w-full'} ${on ? 'border-ink bg-white shadow-[inset_3px_0_0_#0b0d12]' : 'border-line bg-white hover:border-mute'}`}
               >
                 <span className="flex items-baseline justify-between gap-2">
                   <span className="text-[15px] leading-snug font-semibold">{d.company}</span>
