@@ -15,6 +15,9 @@ function configFile() {
   if (platform() === 'win32') {
     const pk = join(process.env.LOCALAPPDATA ?? '', 'Packages')
     const store = existsSync(pk) ? readdirSync(pk).find((d) => d.startsWith('Claude_')) : undefined
+    // Newer Store builds move their data to %LOCALAPPDATA%\Claude-Data\claude_<id>: that config is the live one.
+    const moved = store && join(process.env.LOCALAPPDATA ?? '', 'Claude-Data', store.toLowerCase(), 'claude_desktop_config.json')
+    if (moved && existsSync(moved)) return moved
     const msix = store && join(pk, store, 'LocalCache', 'Roaming', 'Claude', 'claude_desktop_config.json')
     if (msix && existsSync(msix)) return msix
     return join(process.env.APPDATA ?? join(homedir(), 'AppData', 'Roaming'), 'Claude', 'claude_desktop_config.json')

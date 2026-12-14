@@ -16,6 +16,10 @@ function configDir() {
     // The Microsoft Store build keeps its files under Packages\Claude_*, not %APPDATA%.
     const pk = join(process.env.LOCALAPPDATA ?? '', 'Packages')
     const store = existsSync(pk) ? readdirSync(pk).find((d) => d.startsWith('Claude_')) : undefined
+    // Newer Store builds move their data to %LOCALAPPDATA%\Claude-Data\claude_<id>; when that folder
+    // exists, the app reads its config from there and ignores the copy inside the package.
+    const moved = store && join(process.env.LOCALAPPDATA ?? '', 'Claude-Data', store.toLowerCase())
+    if (moved && existsSync(moved)) return moved
     const msix = store && join(pk, store, 'LocalCache', 'Roaming', 'Claude')
     if (msix && existsSync(msix)) return msix
     return join(process.env.APPDATA ?? join(homedir(), 'AppData', 'Roaming'), 'Claude')
