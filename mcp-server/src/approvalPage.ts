@@ -34,7 +34,7 @@ export class ApprovalPages {
 
   create(user: string, patchId: string): string {
     for (const [k, v] of this.pending) if (v.patchId === patchId) this.pending.delete(k) // a new link replaces older ones
-    const id = randomBytes(24).toString('base64url')
+    const id = randomBytes(20).toString('hex') // hex: no '_' or '-' that chat renderers could strip from the end of a link
     this.pending.set(id, { user, patchId, expiresAt: this.world.clock.now() + TOKEN_TTL_MS })
     const base = typeof this.baseUrl === 'function' ? this.baseUrl() : this.baseUrl
     return `${base.replace(/\/$/, '')}/approve/${id}`
