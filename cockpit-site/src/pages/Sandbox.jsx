@@ -234,8 +234,10 @@ export default function Sandbox() {
                           onLine={setActiveLine}
                         />
                       )}
-                      <PatchTable deal={deal} choices={choices} locked={decided} onLine={setActiveLine}
-                        onChoose={(field, index, line) => act('choose', { id: deal.id, field, index, line, name: deal.patch.find((p) => p.id === field)?.field })} />
+                      {deal.patch.length > 0 && (
+                        <PatchTable deal={deal} choices={choices} locked={decided} onLine={setActiveLine}
+                          onChoose={(field, index, line) => act('choose', { id: deal.id, field, index, line, name: deal.patch.find((p) => p.id === field)?.field })} />
+                      )}
 
                       <div role="group" aria-label={t('sandbox.decisionFor', { company: deal.company })} className="sticky bottom-2 z-20 grid min-h-[132px] content-start gap-2 rounded-xl border border-line bg-white p-3 shadow-[0_10px_30px_-12px_rgba(11,13,18,.35)] lg:bottom-4">
                         <p className="flex items-center justify-between gap-2 text-[13px] text-mute">
@@ -251,9 +253,11 @@ export default function Sandbox() {
                           </StatusBanner>
                         ) : (
                           <div className="grid gap-2 sm:flex sm:flex-wrap">
-                            <Btn disabled={editing} aria-describedby={editing ? 'edit-hint' : undefined} onClick={() => { act('approve', { id: deal.id, fields, patchOnly: !deal.draft }); advance() }}>
-                              {deal.draft ? t('sandbox.approveN', { n: fields.length }) : t('sandbox.approvePatchOnly', { n: fields.length })}
-                            </Btn>
+                            {deal.draft && (
+                              <Btn disabled={editing} aria-describedby={editing ? 'edit-hint' : undefined} onClick={() => { act('approve', { id: deal.id, fields, patchOnly: false }); advance() }}>
+                                {t('sandbox.approveN', { n: fields.length })}
+                              </Btn>
+                            )}
                             <Btn variant="ghost" disabled={editing} aria-describedby={editing ? 'edit-hint' : undefined} onClick={() => { act('reject', { id: deal.id }); advance() }}>{t('sandbox.reject')}</Btn>
                           </div>
                         )}

@@ -33,7 +33,6 @@ export const DEALS = [
     patch: [
       { id: 'next', field: 'Next Step', from: { en: 'Follow up', ru: 'Follow up' }, to: { en: 'Send security packet; Chicago pilot in Jan', ru: 'Отправить пакет безопасности; пилот в Чикаго в январе' }, line: 'n4' },
       { id: 'date', field: 'Next_Step_Date__c', from: null, toDue: 'due', line: 'n4' },
-      { id: 'pain', field: 'Pain_Point__c', from: null, to: { en: 'Reps backfill Salesforce on Fridays; about half of next steps missing', ru: 'Менеджеры заполняют Salesforce по пятницам; около половины шагов теряется' }, line: 'n2' },
     ],
   },
   {
@@ -64,7 +63,6 @@ export const DEALS = [
     patch: [
       { id: 'next', field: 'Next Step', from: { en: 'Send proposal', ru: 'Send proposal' }, to: { en: 'Revised pricing (3-yr) to CFO review', ru: 'Обновлённые цены (3 года) на ревью финдиректора' }, line: 'h3' },
       { id: 'date', field: 'Next_Step_Date__c', from: null, toDue: 'due', line: 'h3' },
-      { id: 'pain', field: 'Pain_Point__c', from: null, to: { en: 'Lost 2 renewals: no follow-up after QBRs', ru: 'Потеряно 2 продления: нет фоллоу-апа после QBR' }, line: 'h1' },
     ],
   },
   {
@@ -84,10 +82,7 @@ export const DEALS = [
     pain: 'c1',
     map: 'c2',
     draft: null,
-    patch: [
-      { id: 'next', field: 'Next Step', from: { en: 'Follow up', ru: 'Follow up' }, to: { en: 'Revisit in Q1 via procurement', ru: 'Вернуться в Q1 через закупки' }, line: 'c2' },
-      { id: 'pain', field: 'Pain_Point__c', from: null, to: { en: 'Same sequence for all; reply rate under 1%', ru: 'Одна цепочка на всех; ответы ниже 1%' }, line: 'c1' },
-    ],
+    patch: [],
   },
   {
     id: 'tessaract',
@@ -116,7 +111,6 @@ export const DEALS = [
       cites: ['t1', 't3'],
     },
     patch: [
-      { id: 'pain', field: 'Pain_Point__c', from: null, to: { en: 'Fear of untraceable AI writes to Salesforce', ru: 'Страх неотслеживаемых записей ИИ в Salesforce' }, line: 't1' },
       { id: 'next', field: 'Next Step', from: { en: 'Security review', ru: 'Security review' }, to: { en: 'InfoSec review; their date moved later', ru: 'Проверка ИБ; их срок сдвинулся' }, line: 't3' },
       { id: 'date', field: 'Next_Step_Date__c', from: null, conflict: [{ line: 't2', toDue: 'due' }, { line: 't3', toDue: 'due2' }], preferred: 1 },
     ],
@@ -149,7 +143,6 @@ export const DEALS = [
     patch: [
       { id: 'next', field: 'Next Step', from: { en: 'Pricing call', ru: 'Pricing call' }, to: { en: 'DPA to legal; sign by date if legal signs off', ru: 'DPA юристам; подписание к сроку, если юристы согласуют' }, line: 'm3' },
       { id: 'date', field: 'Next_Step_Date__c', from: null, toDue: 'due', line: 'm3' },
-      { id: 'pain', field: 'Pain_Point__c', from: null, to: { en: 'Branch spreadsheets; no live pipeline view', ru: 'Таблицы филиалов; нет живого пайплайна' }, line: 'm1' },
     ],
   },
 ]
