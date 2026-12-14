@@ -17,9 +17,11 @@ export interface SessionOptions {
   lang?: Lang
 }
 
+// Some clients (Claude Desktop's Code tab) pass only structuredContent to the model and drop the text,
+// so the text the person must see (sources, the approval link) travels in the data as well.
 const asResult = (r: FlowResult): CallToolResult => ({
   content: [{ type: 'text', text: r.text }],
-  structuredContent: r.data,
+  structuredContent: { message_for_user: r.text, ...r.data },
   ...(r.isError ? { isError: true } : {}),
 })
 

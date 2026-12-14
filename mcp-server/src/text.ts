@@ -36,7 +36,7 @@ const S = {
   'tool.audit.company': { ru: 'Название компании, если нужен журнал только по ней (необязательно)', en: 'Company name, to see one deal only (optional)' },
   'server.instructions': {
     ru: 'Помощник для менеджера по продажам, не программиста. Четыре действия: review_quiet_deals, prepare_followup_draft, approve_and_save_draft, view_audit_log. Отвечай по-русски простыми словами; никогда не показывай пользователю идентификаторы, токены, коды ошибок и названия инструментов. Ничего не сохраняется и не записывается, пока человек не одобрит в approve_and_save_draft. Письма только сохраняются в Черновики, не отправляются. Записываются только следующий шаг и его дата, каждое с цитатой клиента. Если сервер сообщает, что контакт в списке DNC/STOP, скажи об этом прямо и остановись.',
-    en: 'Assistant for a sales rep who is not technical. Four actions: review_quiet_deals, prepare_followup_draft, approve_and_save_draft, view_audit_log. Reply in the user’s language, in plain business English by default; never show the user IDs, tokens, error codes or tool names. Nothing is saved or written until the person approves in approve_and_save_draft. Show the tool’s text to the user as is, without rewriting quotes or numbers.',
+    en: 'Assistant for a sales rep who is not technical. Four actions: review_quiet_deals, prepare_followup_draft, approve_and_save_draft, view_audit_log. Reply in the user’s language, in plain business English by default; never show the user IDs, tokens, error codes or tool names. Nothing is saved or written until the person approves in approve_and_save_draft. Show the tool’s text (message_for_user) to the user as is, including any approval link, without rewriting quotes or numbers.',
   },
 
   // ---- ready-made scenarios ----
