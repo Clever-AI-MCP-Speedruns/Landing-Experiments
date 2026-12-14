@@ -131,7 +131,7 @@ const S = {
   'appr.past': { ru: 'Этот черновик уже был отклонён. Подготовьте его заново, если он нужен.', en: 'This draft was declined. Draft it again if you still need it.' },
 
   // ---- view_audit_log ----
-  'audit.head': { ru: 'Журнал одобренных действий (записей: {n}):', en: 'Audit log of approved actions ({n} entries):' },
+  'audit.head': { ru: 'Журнал одобренных действий (записей: {n}):', en: 'Audit log of approved actions (entries: {n}):' },
   'audit.approved': {
     ru: '• {time}. {company}: вы{who} одобрили. {what} Источник: {speaker} ({when}). Правили вручную: {edited}.',
     en: '• {time}. {company}: approved by you{who}. {what} Source: {speaker} ({when}). Edited before approval: {edited}.',

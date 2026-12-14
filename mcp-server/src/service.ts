@@ -318,8 +318,10 @@ export class CleverService {
     let draft: ApprovedBundle['draft'] = null
     if (p.draft) {
       const subject = edits.draft_subject?.trim() || p.draft.subject
-      const body = edits.draft_body != null && edits.draft_body.trim() ? edits.draft_body : p.draft.body
-      edited.draft = subject !== p.draft.subject || body !== p.draft.body
+      // Browsers send textarea text with CRLF line breaks: compare and save it normalized, so an untouched email is not counted as edited.
+      const norm = (t: string) => t.replace(/\r\n?/g, '\n').trim()
+      const body = edits.draft_body != null && edits.draft_body.trim() ? norm(edits.draft_body) : p.draft.body
+      edited.draft = subject !== p.draft.subject || norm(body) !== norm(p.draft.body)
       draft = { to: p.draft.to, subject, body: body.replace(/ ?\[\d+\]/g, '') }
     }
     const bundle: ApprovedBundle = { patchId: p.id, dealId: p.dealId, user, fields, draft }

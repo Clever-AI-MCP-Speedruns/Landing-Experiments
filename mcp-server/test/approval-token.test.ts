@@ -49,6 +49,14 @@ describe('approval gate', () => {
     expect(saved.body).toContain('Chicago team can start in January')
   })
 
+  it('does not count CRLF line breaks from a web form as an edit', async () => {
+    const h = await connect()
+    const { proposal } = await prepareNorthpeak(h)
+    const body = proposal.draft!.body.replace(/\n/g, '\r\n') + '\r\n'
+    h.world.service.issueApprovalToken(h.user, proposal.id, { draft_body: body, draft_subject: proposal.draft!.subject, next_step: proposal.fields[0].value })
+    expect(proposal.approved!.edited).toEqual({ fields: [], draft: false })
+  })
+
   it('writes nothing when the person declines or closes the window', async () => {
     const h = await connect()
     await prepareNorthpeak(h)
