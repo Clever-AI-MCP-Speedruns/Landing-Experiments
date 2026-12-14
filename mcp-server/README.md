@@ -5,8 +5,8 @@ Next Step field and its date. Nothing is saved or written until the rep approves
 saved as a draft, never sent.**
 
 It is built for a sales rep who has never opened a terminal. In Claude the rep sees **four plain
-actions** and **three ready-made scenarios**, and answers in everyday words (Russian by default,
-English with `CLEVER_LANG=en`). Everything technical stays inside the server.
+actions** and **three ready-made scenarios**, and answers in everyday words (plain business English by default,
+Russian with `CLEVER_LANG=ru`). Everything technical stays inside the server.
 
 It runs on the same synthetic deals as the site's sandbox (`cockpit-site/src/data/deals.js`, copied to
 `src/data/deals.source.js`; a test fails if the copy drifts). There is no real CRM, mailbox or
@@ -50,7 +50,7 @@ using your own absolute paths, and restart Claude Desktop completely (quit from 
     "clever-ai-sales": {
       "command": "C:\\Program Files\\nodejs\\node.exe",
       "args": ["<absolute path>\\mcp-server\\dist\\stdio.js"],
-      "env": { "CLEVER_LANG": "ru" }
+      "env": { "CLEVER_LANG": "en" }
     }
   }
 }
@@ -104,6 +104,7 @@ npm run tour      # print what the rep sees (add -- --lang en for English)
 npm run typecheck
 npm run build     # builds dist/stdio.js for Claude Desktop
 npm run install-desktop  # build + add to Claude Desktop config (with backup)
+npm run e2e:desktop      # start the server exactly as Claude Desktop does and run the Northpeak scenario over stdio
 npm run dev       # HTTP server on http://127.0.0.1:3333/mcp, for MCP Inspector or a tunnel
 ```
 
@@ -126,7 +127,7 @@ server has no OAuth, so anyone with the URL can use it. Keep it on synthetic dat
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `CLEVER_LANG` | `ru` | Language of everything the rep reads (`ru` or `en`). Quotes and drafts stay English: the synthetic deals are English. |
+| `CLEVER_LANG` | `en` | Language of everything the rep reads (`en` or `ru`). Quotes and drafts stay English: the synthetic deals are English. |
 | `DEFAULT_REP` | `demo-sales-rep` | Profile when the client sends no `X-Rep-Id` header |
 | `PORT`, `HOST` | `3333`, `127.0.0.1` | HTTP mode only |
 | `PUBLIC_URL`, `ALLOWED_HOSTS` | | HTTP mode behind a tunnel |

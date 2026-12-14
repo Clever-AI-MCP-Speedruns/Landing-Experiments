@@ -88,7 +88,9 @@ describe('what the person sees', () => {
       const own = text.split('\n').filter((l) => !/^\s*(Source:|source:|Hi |Best,|Subject:)/.test(l) && !/“.*”/.test(l)).join('\n')
       expect(own, label).not.toMatch(JARGON)
     }
-    expect(texts.find(([l]) => l === 'approve')![1]).toContain('saved to Drafts')
+    expect(texts.find(([l]) => l === 'approve')![1]).toContain('in your Drafts folder')
+    expect(texts.find(([l]) => l === 'approve')![1]).toContain('has not been sent')
+    expect(texts.map(([, t]) => t).join('\n')).not.toContain('«') // English quotation marks only
   })
 
   it('understands a company by its short name, and says what is available when it cannot', async () => {

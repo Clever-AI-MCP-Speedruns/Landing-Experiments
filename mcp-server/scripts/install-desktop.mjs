@@ -43,7 +43,7 @@ if (existsSync(file)) {
 } else {
   console.log('Настроек Claude Desktop ещё нет: будет создан новый файл (копировать нечего).')
 }
-config.mcpServers = { ...(config.mcpServers ?? {}), 'clever-ai-sales': { command: process.execPath, args: [entry], env: { CLEVER_LANG: process.env.CLEVER_LANG ?? 'ru' } } }
+config.mcpServers = { ...(config.mcpServers ?? {}), 'clever-ai-sales': { command: process.execPath, args: [entry], env: { CLEVER_LANG: process.env.CLEVER_LANG ?? 'en' } } }
 console.log(`Файл настроек: ${file}`)
 if (dry) {
   console.log(JSON.stringify(config.mcpServers['clever-ai-sales'], null, 2))

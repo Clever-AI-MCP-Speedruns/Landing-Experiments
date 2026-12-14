@@ -106,13 +106,19 @@ export default function Sandbox() {
   })()
 
   const [reviewing, setReviewing] = useState(false)
-  const select = (id) => {
-    if (reviewing && id !== activeId && !window.confirm(t('rounds.leaveConfirm'))) return
+  // Started but undecided: unsaved text in the editor, a saved edit, or a picked source.
+  const started = !decided && (edited != null || Object.keys(state.choices[deal.id] || {}).length > 0)
+  const select = (id, force = false) => {
+    if (!force && id !== activeId) {
+      if (reviewing && !window.confirm(t('rounds.leaveConfirm'))) return
+      if (!reviewing && editing && !window.confirm(t('sandbox.leaveEditing'))) return
+      if (!reviewing && !editing && started && !window.confirm(t('sandbox.leaveStarted', { company: deal.company }))) return
+    }
     setActiveId(id); setActiveLine(null); setEditing(false)
     const r = state.runs[id] || []
     setPending(r[r.length - 1]?.settings || DEFAULT_SETTINGS)
   }
-  const advance = () => { const n = DEALS.find((d) => d.id !== deal.id && !state.status[d.id]); if (n) select(n.id); setMoved((x) => x + 1) }
+  const advance = () => { const n = DEALS.find((d) => d.id !== deal.id && !state.status[d.id]); if (n) select(n.id, true); setMoved((x) => x + 1) }
   const startRun = (settings) => {
     const { result } = run.ctx(settings)
     setPending(settings)

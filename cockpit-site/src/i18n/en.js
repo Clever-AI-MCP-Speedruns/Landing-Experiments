@@ -203,6 +203,8 @@ const en = {
     newer: 'Newer',
     approveN: 'Approve draft + {n} fields',
     decisionFor: 'Decision for {company}',
+    leaveEditing: 'You have unsaved changes in the draft. Switch deals and discard them?',
+    leaveStarted: '{company} is not approved or skipped yet. Your edits stay saved. Switch anyway?',
     editFirst: 'Save or cancel your edit first.',
     edit: 'Edit draft',
     save: 'Save edit',

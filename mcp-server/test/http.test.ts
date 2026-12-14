@@ -75,19 +75,19 @@ describe('Streamable HTTP', () => {
 
     const html = await (await fetch(url)).text()
     expect(html).toContain('Send us the security review packet')
-    expect(html).toContain('Одобрить')
+    expect(html).toContain('Approve')
     expect(html).not.toMatch(/apt_/)
     const post = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'action=approve' })
     expect(post.status).toBe(200)
-    expect(await post.text()).toContain('сохранено в «Черновики»')
+    expect(await post.text()).toContain('in your Drafts folder')
     expect(world.crm.peek('northpeak')!['Next Step']).toBe('Send security packet; Chicago pilot in Jan')
     // Single use.
     expect((await fetch(url, { method: 'POST', body: 'action=approve', headers: { 'content-type': 'application/x-www-form-urlencoded' } })).status).toBe(404)
     // Asked again after approving in the browser: just reports it.
     const first = (await say(c, 'approve_and_save_draft', { company: 'Northpeak' })).text
-    expect(first).toContain('Готово')
-    expect(first).not.toContain('Уже сохранено раньше') // first time Claude reports it
-    expect((await say(c, 'approve_and_save_draft', { company: 'Northpeak' })).text).toContain('Уже сохранено раньше')
+    expect(first).toContain('Done.')
+    expect(first).not.toContain('already saved') // first time Claude reports it
+    expect((await say(c, 'approve_and_save_draft', { company: 'Northpeak' })).text).toContain('already saved')
     await c.close()
   })
 

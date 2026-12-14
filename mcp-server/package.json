@@ -16,7 +16,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "inspect": "npx @modelcontextprotocol/inspector",
-    "install-desktop": "node scripts/install-desktop.mjs"
+    "install-desktop": "node scripts/install-desktop.mjs",
+    "e2e:desktop": "node scripts/e2e-desktop.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

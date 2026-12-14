@@ -3,7 +3,7 @@
 // person plus structured data for the model. No ids, tokens or error codes in the text.
 import { GuardError } from './errors.js'
 import type { ApprovalEdits, Proposal, World } from './service.js'
-import { dateLabel, dncReason, errorText, fieldLabel, type Lang, money, timeText, tr, valueText, whenOf } from './text.js'
+import { dateLabel, dncReason, errorText, fieldLabel, type Lang, money, timeText, tr, valueText, whenOf, quote } from './text.js'
 
 export interface FlowResult {
   text: string
@@ -177,7 +177,7 @@ export class Flows {
   private citesText(p: Proposal): string {
     if (!p.draft?.cites.length) return ''
     const lines = this.service.getContext(this.user, p.dealId).lines
-    return p.draft.cites.map((id, i) => { const l = lines.find((x) => x.id === id); return l ? `[${i + 1}] ${l.speaker} (${this.when(p.dealId, l.ts)}): «${l.text}»` : '' }).filter(Boolean).join('\n')
+    return p.draft.cites.map((id, i) => { const l = lines.find((x) => x.id === id); return l ? `[${i + 1}] ${l.speaker} (${this.when(p.dealId, l.ts)}): ${quote(l.text, this.lang)}` : '' }).filter(Boolean).join('\n')
   }
 
   /** What the person reads in the approval window: exactly what will be saved, with its sources. */
@@ -210,7 +210,7 @@ export class Flows {
     const lead = already ? this.t('appr.already') : this.lang === 'ru' ? 'Готово.' : 'Done.'
     const b = p.approved?.bundle
     const mail = b?.draft ? this.t('appr.doneMail', { contact: p.contact.name }) : ''
-    const rows = Object.entries(b?.fields ?? {}).map(([f, v]) => `${fieldLabel(f, this.lang)}: «${valueText(f, v, this.lang)}»`)
+    const rows = Object.entries(b?.fields ?? {}).map(([f, v]) => `${fieldLabel(f, this.lang)}: ${quote(valueText(f, v, this.lang), this.lang)}`)
     const crm = rows.length ? this.t('appr.doneCrm', { rows: rows.join('; ') }) : ''
     const edited = p.approved && (p.approved.edited.draft || p.approved.edited.fields.length) ? this.t('appr.edited') : ''
     return {

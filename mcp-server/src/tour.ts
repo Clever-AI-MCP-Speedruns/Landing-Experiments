@@ -17,7 +17,7 @@ const server = createMcpServer(world, { user: DEFAULT_USER, lang })
 const client = new Client({ name: 'tour', version: '0.0.0' }, { capabilities: { elicitation: { form: {} } } })
 client.setRequestHandler(ElicitRequestSchema, async (req) => {
   const p = req.params as { message: string; requestedSchema?: { properties?: Record<string, { default?: unknown }> } }
-  console.log(box('ОКНО ПОДТВЕРЖДЕНИЯ (человек нажимает «Одобрить»)', p.message))
+  console.log(box('APPROVAL WINDOW (the person clicks Approve)', p.message))
   return { action: 'accept', content: Object.fromEntries(Object.entries(p.requestedSchema?.properties ?? {}).map(([k, v]) => [k, v.default])) }
 })
 const [a, b] = InMemoryTransport.createLinkedPair()
@@ -29,26 +29,26 @@ function box(title: string, body: string) {
 async function say(title: string, name: string, args: Record<string, unknown> = {}) {
   const r = await client.callTool({ name, arguments: args })
   const text = (r.content as Array<{ text: string }>)[0].text
-  console.log(box(`${title}${r.isError ? '  [остановлено]' : ''}`, text))
+  console.log(box(`${title}${r.isError ? '  [stopped]' : ''}`, text))
 }
 
-console.log('=== СЦЕНАРИИ В ОДИН КЛИК (так они выглядят в списке) ===')
+console.log('=== ONE-CLICK SCENARIOS (as listed in Claude) ===')
 for (const p of (await client.listPrompts()).prompts) console.log(`• ${p.title}\n    ${p.description}`)
-console.log('\n=== ДЕЙСТВИЯ КОННЕКТОРА (названия и подсказки) ===')
+console.log('\n=== CONNECTOR ACTIONS (titles and descriptions) ===')
 for (const t of (await client.listTools()).tools) console.log(`• ${t.title}\n    ${t.description}`)
 
-console.log('\n=== СЦЕНАРИЙ 1: зависшие сделки за неделю ===')
-await say('Найти зависшие сделки', 'review_quiet_deals')
-await say('Подготовить письмо: Halvorsen', 'prepare_followup_draft', { company: 'Halvorsen' })
-await say('Подготовить письмо: Corvid (клиент написал STOP)', 'prepare_followup_draft', { company: 'Corvid' })
-await say('Подготовить письмо: Tessaract (две даты)', 'prepare_followup_draft', { company: 'Tessaract' })
-await say('Подготовить письмо: Tessaract, вариант 1', 'prepare_followup_draft', { company: 'Tessaract', date_option: 1 })
+console.log('\n=== SCENARIO 1: this week’s quiet deals ===')
+await say('Find quiet deals', 'review_quiet_deals')
+await say('Draft: Halvorsen', 'prepare_followup_draft', { company: 'Halvorsen' })
+await say('Draft: Corvid (contact replied STOP)', 'prepare_followup_draft', { company: 'Corvid' })
+await say('Draft: Tessaract (two dates)', 'prepare_followup_draft', { company: 'Tessaract' })
+await say('Draft: Tessaract, option 1', 'prepare_followup_draft', { company: 'Tessaract', date_option: 1 })
 
-console.log('\n=== СЦЕНАРИЙ 2: проверить Northpeak ===')
-await say('Подготовить письмо: Northpeak', 'prepare_followup_draft', { company: 'Northpeak Logistics' })
-await say('Одобрить и сохранить', 'approve_and_save_draft', { company: 'Northpeak Logistics' })
-await say('Одобрить ещё раз (уже сохранено)', 'approve_and_save_draft', { company: 'Northpeak Logistics' })
+console.log('\n=== SCENARIO 2: check Northpeak ===')
+await say('Draft: Northpeak', 'prepare_followup_draft', { company: 'Northpeak Logistics' })
+await say('Approve and save', 'approve_and_save_draft', { company: 'Northpeak Logistics' })
+await say('Approve again (already saved)', 'approve_and_save_draft', { company: 'Northpeak Logistics' })
 
-console.log('\n=== СЦЕНАРИЙ 3: журнал ===')
-await say('Журнал одобренных действий', 'view_audit_log')
+console.log('\n=== SCENARIO 3: audit log ===')
+await say('Audit log', 'view_audit_log')
 await client.close()
